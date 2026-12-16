@@ -1,5 +1,5 @@
 -- Grand Park Kodhipparu, Maldives: add the hotel (if missing) and a
--- 3-night Pool Villa package with its inclusions, valid until 23 Dec 2026.
+-- 3-night Pool Villa package with its inclusions, valid until 24 Dec 2026.
 -- Safe to run more than once: nothing is added twice.
 
 -- 1. Hotel
@@ -26,8 +26,8 @@ INSERT INTO public.offers (hotel_id, hotel_name, destination, title, description
                            is_active, display_order, features)
 SELECT h.id, h.name_en, 'Maldives',
        'Grand Park Kodhipparu: 3 Nights in a Pool Villa',
-       '3 nights in a Pool Villa with daily breakfast, a spa treatment, a floating breakfast and round-trip speedboat transfers.',
-       3270, 'USD', 3, DATE '2026-12-23', 'package', true, 0,
+       '3 nights in a Pool Villa with daily breakfast, a spa treatment, a floating breakfast and round-trip speedboat transfers. Offer valid until 24 December 2026; rates are rechecked for each request.',
+       3270, 'USD', 3, DATE '2026-12-24', 'package', true, 0,
        jsonb_build_array(
          'One-time Shisha Experience at Breeze Poolside Dining & Bar (not available for children)',
          'One-time 50-minute Spa Treatment per adult per stay (not applicable to children)',

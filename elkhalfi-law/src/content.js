@@ -239,7 +239,7 @@ const T = {
 
     "contact.eyebrow": "اتصل بنا",
     "contact.title": "لنحدد موعداً",
-    "contact.lead": "اعرضوا علينا وضعيتكم باختصار، وسنتصل بكم لتحديد موعد بالمكتب.",
+    "contact.lead": "اعرضوا علينا وضعيتكم باختصار، وسنتصل بكم لتحديد موعد بالمكتب. <strong>الاستشارة مؤدى عنها:</strong> نرسل لكم رابط الأداء أو الحساب البنكي عبر واتساب والبريد الإلكتروني قبل الموعد.",
     "contact.address": "العنوان",
     "contact.addressV": "شارع مدغشقر، زنقة عبد الكريم ديوري، رقم 42<br>الطابق الأرضي، القبيبات – الرباط",
     "contact.phone": "الهاتف",
@@ -330,7 +330,7 @@ const T = {
 
     "contact.eyebrow": "Contact",
     "contact.title": "Prenons rendez-vous",
-    "contact.lead": "Exposez-nous brièvement votre situation. Nous vous recontacterons pour convenir d'un rendez-vous au cabinet.",
+    "contact.lead": "Exposez-nous brièvement votre situation. Nous vous recontacterons pour convenir d'un rendez-vous au cabinet. <strong>La consultation est payante :</strong> le lien de paiement ou nos coordonnées bancaires vous sont envoyés par WhatsApp et par e-mail avant le rendez-vous.",
     "contact.address": "Adresse",
     "contact.addressV": "42, rue Abdelkrim Diouri, avenue de Madagascar<br>Rez-de-chaussée – Rabat",
     "contact.phone": "Téléphone",
@@ -421,7 +421,7 @@ const T = {
 
     "contact.eyebrow": "Contact",
     "contact.title": "Let's arrange a meeting",
-    "contact.lead": "Tell us briefly about your situation. We will get back to you to arrange an appointment at our office.",
+    "contact.lead": "Tell us briefly about your situation. We will get back to you to arrange an appointment at our office. <strong>Consultations are paid:</strong> we send you a payment link or our bank details by WhatsApp and email before the appointment.",
     "contact.address": "Address",
     "contact.addressV": "42 Abdelkrim Diouri Street, Madagascar Avenue<br>Ground floor – Rabat",
     "contact.phone": "Phone",

@@ -55,7 +55,6 @@ function jsonLd(lang) {
       addressLocality: "Rabat",
       addressCountry: "MA",
     },
-    telephone: "+212672801583",
     email: "elkhalfiavocates@gmail.com",
     openingHours: "Mo-Fr 09:00-18:00",
     areaServed: { "@type": "Country", name: "Morocco" },

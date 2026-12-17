@@ -177,7 +177,6 @@
           <p>{{contact.lead}}</p>
           <ul class="contact-list">
             <li><span>{{contact.address}}</span><address>{{contact.addressV}}</address></li>
-            <li><span>{{contact.phone}}</span><p>{{contact.phoneV}}</p></li>
             <li><span>{{contact.email}}</span><p>{{contact.emailV}}</p></li>
             <li><span>{{contact.hours}}</span><p>{{contact.hoursV}}</p></li>
           </ul>
@@ -193,7 +192,7 @@
         </div>
         <form class="contact-form" id="contact-form" novalidate
           data-err="{{form.err}}" data-ok="{{form.ok}}" data-subject="{{form.subject}}"
-          data-l-name="{{form.name}}" data-l-email="{{form.email}}" data-l-phone="{{form.phone}}" data-l-topic="{{form.topic}}">
+          data-l-name="{{form.name}}" data-l-email="{{form.email}}" data-l-phone="{{form.phone}}" data-l-topic="{{form.topic}}" data-l-fee="{{form.fee}}">
           <div class="field">
             <label for="name">{{form.name}}</label>
             <input id="name" name="name" type="text" autocomplete="name" required />
@@ -221,6 +220,10 @@
           <label class="check">
             <input type="checkbox" id="consent" required />
             <span>{{form.consent}}</span>
+          </label>
+          <label class="check">
+            <input type="checkbox" id="fee" name="fee" required />
+            <span>{{form.fee}}</span>
           </label>
           <button type="submit" class="btn btn-full">{{form.send}}</button>
           <p class="form-status" role="status" aria-live="polite"></p>

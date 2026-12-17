@@ -38,7 +38,7 @@ form.addEventListener("submit", (e) => {
     return;
   }
   const d = Object.fromEntries(new FormData(form));
-  const body = `${t.lName}: ${d.name}\n${t.lEmail}: ${d.email}\n${t.lPhone}: ${d.phone || "-"}\n${t.lTopic}: ${d.topic}\n\n${d.message}`;
+  const body = `${t.lName}: ${d.name}\n${t.lEmail}: ${d.email}\n${t.lPhone}: ${d.phone || "-"}\n${t.lTopic}: ${d.topic}\n✓ ${t.lFee}\n\n${d.message}`;
   window.location.href = `mailto:${FIRM_EMAIL}?subject=${encodeURIComponent(t.subject + " – " + d.topic)}&body=${encodeURIComponent(body)}`;
   status.textContent = t.ok;
   status.className = "form-status ok";

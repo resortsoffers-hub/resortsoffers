@@ -492,3 +492,13 @@ fs.writeFileSync(path.join(OUT, "sitemap.xml"), sitemap());
 fs.writeFileSync(path.join(OUT, "robots.txt"), `User-agent: *\nAllow: /\nDisallow: /copy/\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
 fs.writeFileSync(path.join(OUT, "llms.txt"), llmsTxt());
 console.log(`Built ${Object.keys(LANGS).length + PAGES.length * AREA_LANGS.length} pages into ${path.relative(process.cwd(), OUT) || OUT} for ${SITE_URL}`);
+// Cache-busting for replaced photos (owner, 17 Dec 2026): phones kept the old portraits.
+{
+  const IMGV = "2";
+  const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]));
+  for (const f of walk(OUT).filter((f) => /\.(html|xml|txt)$/.test(f))) {
+    const s = fs.readFileSync(f, "utf8");
+    const t = s.replace(/images\/(amal|latifa|og-image)\.jpg(?!\?v=)/g, `images/$1.jpg?v=${IMGV}`);
+    if (t !== s) fs.writeFileSync(f, t);
+  }
+}

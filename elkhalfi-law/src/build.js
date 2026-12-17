@@ -19,6 +19,11 @@ const PAGES = require("./areas");
   for (const l of Object.keys(short.T)) Object.assign(T[l], short.T[l]);
   for (const l of Object.keys(short.AREAS)) AREAS[l] = AREAS[l].map(([t, d], i) => [t, short.AREAS[l][i] || d]);
 }
+// Chinese and Russian (owner, 17 Dec 2026).
+{
+  const zr = require("./content-zh-ru")(T.en);
+  Object.assign(T, zr.T); Object.assign(AREAS, zr.AREAS); Object.assign(FAQ, zr.FAQ);
+}
 
 const SITE_URL = (process.env.SITE_URL || "https://elkhalfiavocates.com").replace(/\/$/, "");
 const ROOT = path.join(__dirname, "..");
@@ -31,8 +36,10 @@ const LANGS = {
   es: { path: "/es/", dir: "ltr", og: "es_ES", label: "Español", short: "ES" },
   de: { path: "/de/", dir: "ltr", og: "de_DE", label: "Deutsch", short: "DE" },
   nl: { path: "/nl/", dir: "ltr", og: "nl_NL", label: "Nederlands", short: "NL" },
+  zh: { path: "/zh/", dir: "ltr", og: "zh_CN", label: "中文", short: "中" },
+  ru: { path: "/ru/", dir: "ltr", og: "ru_RU", label: "Русский", short: "RU" },
 };
-const ORDER = ["ar", "fr", "en", "es", "de", "nl"]; // order of the language buttons
+const ORDER = ["ar", "fr", "en", "es", "de", "nl", "zh", "ru"]; // order of the language buttons
 
 const stripTags = (s) => s.replace(/<mark class="todo">[\s\S]*?<\/mark>/g, "").replace(/<br\s*\/?>/g, ", ").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
 const attr = (s) => stripTags(s).replace(/&(?!amp;)/g, "&amp;").replace(/"/g, "&quot;");
@@ -116,7 +123,7 @@ const socialLinks = () => SOCIAL.length
 
 // Latest social posts shown on the home page, in the page's language (EN for es/de/nl).
 const POSTS = require("../social/captions-short.js").filter((c) => c.date).sort((a, b) => b.date.localeCompare(a.date));
-const POSTS_T = { ar: "آخر منشوراتنا", fr: "Nos dernières publications", en: "Latest posts", es: "Últimas publicaciones", de: "Neueste Beiträge", nl: "Laatste berichten" };
+const POSTS_T = { ar: "آخر منشوراتنا", fr: "Nos dernières publications", en: "Latest posts", es: "Últimas publicaciones", de: "Neueste Beiträge", nl: "Laatste berichten", zh: "最新动态", ru: "Последние публикации" };
 const postText = (t) => t.split("\n").filter((l) => !/^(📩|#)/.test(l.trim())).join(" ");
 function postsBlock(lang) {
   const want = ["ar", "fr"].includes(lang) ? lang : "en";
@@ -493,7 +500,7 @@ fs.writeFileSync(path.join(OUT, "llms.txt"), llmsTxt());
 console.log(`Built ${Object.keys(LANGS).length + PAGES.length * AREA_LANGS.length} pages into ${path.relative(process.cwd(), OUT) || OUT} for ${SITE_URL}`);
 // Cache-busting for replaced photos (owner, 17 Dec 2026): phones kept the old portraits.
 {
-  const IMGV = "2";
+  const IMGV = "3";
   const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]));
   for (const f of walk(OUT).filter((f) => /\.(html|xml|txt)$/.test(f))) {
     const s = fs.readFileSync(f, "utf8");

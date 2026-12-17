@@ -234,7 +234,8 @@ function render(lang) {
       .join("\n"),
     jsonld: jsonLd(lang),
     reviewBlock: reviewBlock(t),
-    heroTeam: ["amal", "latifa"].filter((k) => photoFile(k)).length === 2 ? `<div class="hero-team">${[["amal", t["amal.name"]], ["latifa", t["latifa.name"]]].map(([k, n]) => `<figure><img src="/${photoFile(k)}" alt="${stripTags(n)}" width="160" height="200" /><figcaption>${n}</figcaption></figure>`).join("")}</div>` : "",
+    // Owner, 17 Dec 2026: one general lawyer photo in the hero (not a portrait of Amal or Latifa, so no names under it).
+    heroTeam: fs.existsSync(path.join(ROOT, "images", "hero-lawyer.jpg")) ? `<div class="hero-photo"><img src="/images/hero-lawyer.jpg?v=1" alt="" width="800" height="600" /></div>` : "",
     social: socialLinks(),
     articlesLink: `<a href="${artIndexPath(artLang(lang))}">${ART_T[artLang(lang)][0]}</a>`,
     postsBlock: postsBlock(lang),

@@ -487,6 +487,7 @@ h1{font-family:'Cormorant Garamond',serif;font-size:2.2rem;margin:.6rem 0 .2rem}
 .b{display:block;padding:14px;margin:10px 0;border:1.5px solid #c9a35a;border-radius:12px;color:#f4efe4;text-decoration:none;font-weight:600}.b.g{background:#c9a35a;color:#121a2c}</style></head>
 <body><div class="w"><img class="p" src="/images/nora-article.jpg" alt="Nora Nana Elkhalfi"><h1>Nora Nana Elkhalfi</h1>
 <div class="t">International PR &amp; Law Consultant</div><div class="s">Contracts · Coordination · Commercial law<br>Europe · Middle East · UK<br>Arabic · English · French · Spanish</div>
+<div class="s">For international clients: offices and companies in Morocco and the UAE · recruitment · employment contracts · property purchases · legalisation and apostille · powers of attorney</div>
 <div class="s"><b>Resorts Offers Collection</b><br>Hamdan Innovation Incubator (Hi2), Business Village, Building B, Port Saeed, Deira, P.O. Box 66166, Dubai, United Arab Emirates</div>
 <a class="b g" href="nora-nana-elkhalfi.vcf">📇 Save my contact</a>
 ${btn("mailto:vip@resortsoffers.com", "✉️ vip@resortsoffers.com")}

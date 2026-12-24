@@ -244,10 +244,10 @@ function render(lang) {
     latifaMore: `<a class="map-link" href="${artPath(artLang(lang), "latifa-elkhalfi")}">${ARTICLES.find((a) => a.slug === "latifa-elkhalfi")[artLang(lang)].more}</a>`,
     noraMore: `<a class="map-link" href="${artPath(artLang(lang), "nora-elkhalfi")}">${ARTICLES.find((a) => a.slug === "nora-elkhalfi")[artLang(lang)].more}</a>`,
     amalMore: `<a class="map-link" href="${artPath(artLang(lang), "amal-elkhalfi")}">${ARTICLES.find((a) => a.slug === "amal-elkhalfi")[artLang(lang)].more}</a>`,
-    amalSmall: photoFile("amal") ? `<img class="org-photo" src="/${photoFile("amal")}" alt="" width="96" height="120" loading="lazy" />` : "",
-    latifaSmall: photoFile("latifa") ? `<img class="org-photo" src="/${photoFile("latifa")}" alt="" width="96" height="120" loading="lazy" />` : "",
+    amalSmall: `<div class="org-photo org-logo"><img src="/favicon.svg" alt="" width="56" height="56" /></div>`,
+    latifaSmall: `<div class="org-photo org-logo"><img src="/favicon.svg" alt="" width="56" height="56" /></div>`,
     // Owner, 24 Dec 2026: no photo of Nora on this site, name only, with a general office photo.
-    noraPhoto: photoFile("office-general") ? `<img class="org-photo" src="/${photoFile("office-general")}" alt="" width="96" height="120" loading="lazy" />` : "",
+    noraPhoto: `<div class="org-photo org-logo"><img src="/favicon.svg" alt="" width="56" height="56" /></div>`,
   };
   return fill("template.html", t, vars, lang);
 }

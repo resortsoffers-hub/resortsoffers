@@ -298,3 +298,4 @@ a.post { color: inherit; text-decoration: none; }
 .hero-photo { margin: 1.4rem 0 1.2rem; max-width: 440px; }
 .hero-photo img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); border: 2px solid var(--gold); display: block; }
 .avatar-logo{background:var(--navy)}.avatar-logo img{width:60%;height:auto}
+.org-logo{background:var(--navy);display:grid!important;place-items:center}.org-logo img{width:56%;height:auto}

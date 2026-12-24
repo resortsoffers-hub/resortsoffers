@@ -108,7 +108,7 @@ function photo(key, name, initials) {
   const f = photoFile(key);
   return f
     ? `<img class="avatar avatar-photo" src="/${f}" alt="${stripTags(name)}" width="240" height="300" loading="lazy" />`
-    : `<div class="avatar" aria-hidden="true">${initials}</div>`;
+    : `<div class="avatar avatar-logo" aria-hidden="true"><img src="/favicon.svg" alt="" width="96" height="96" /></div>`;
 }
 
 // Social accounts. Add the Facebook Page link here when available ("" hides it).
@@ -503,7 +503,7 @@ fs.writeFileSync(path.join(OUT, "llms.txt"), llmsTxt());
 console.log(`Built ${Object.keys(LANGS).length + PAGES.length * AREA_LANGS.length} pages into ${path.relative(process.cwd(), OUT) || OUT} for ${SITE_URL}`);
 // Cache-busting for replaced photos (owner, 17 Dec 2026): phones kept the old portraits.
 {
-  const IMGV = "3";
+  const IMGV = "4";
   const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]));
   for (const f of walk(OUT).filter((f) => /\.(html|xml|txt)$/.test(f))) {
     const s = fs.readFileSync(f, "utf8");

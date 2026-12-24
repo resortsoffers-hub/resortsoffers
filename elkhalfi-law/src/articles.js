@@ -44,7 +44,7 @@ module.exports = [{
   },
 }, {
   slug: "amal-elkhalfi",
-  photo: "images/amal.jpg",
+  photo: "images/office-general.jpg",
   date: "2026-11-21",
   ar: {
     title: "الأستاذة آمال الخلفي-زهتي | التميز الأكاديمي والخبرة القانونية",
@@ -93,7 +93,7 @@ module.exports = [{
   },
 }, {
   slug: "latifa-elkhalfi",
-  photo: "images/latifa.jpg",
+  photo: "images/office-general.jpg",
   date: "2026-11-21",
   ar: {
     title: "لطيفة الخلفي | الدقة، التطور المهني والمعرفة القانونية",

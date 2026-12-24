@@ -1,7 +1,7 @@
 // Articles about the team (text supplied by Nora, 21 Nov 2026). One page per language.
 module.exports = [{
   slug: "nora-elkhalfi",
-  photo: "images/nora-article.jpg",
+  photo: "images/office-general.jpg",
   date: "2026-11-21",
   ar: {
     title: "مرحباً بنورة نانا الخلفي | مستشارة دولية في العلاقات العامة والقانون",

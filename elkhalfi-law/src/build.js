@@ -66,7 +66,7 @@ function jsonLd(lang) {
     openingHours: "Mo-Fr 09:00-18:00",
     areaServed: { "@type": "Country", name: "Morocco" },
     knowsAbout: AREAS[lang].map(([a]) => a),
-    employee: [{ "@id": SITE_URL + "/#amal" }, { "@id": SITE_URL + "/#latifa" }, { "@type": "Person", name: "Nora Nana Elkhalfi", alternateName: ["Nora Elkhalfi", "Nora Nana EL khalfi"], jobTitle: "International PR & Law Consultant", url: `${SITE_URL}/en/nora-elkhalfi/`, sameAs: ["https://www.linkedin.com/in/noraelkhalifi/"], ...(photoFile("nora") ? { image: `${SITE_URL}/${photoFile("nora")}` } : {}) }],
+    employee: [{ "@id": SITE_URL + "/#amal" }, { "@id": SITE_URL + "/#latifa" }, { "@type": "Person", name: "Nora Nana Elkhalfi", alternateName: ["Nora Elkhalfi", "Nora Nana EL khalfi"], jobTitle: "International PR & Law Consultant", url: `${SITE_URL}/en/nora-elkhalfi/`, sameAs: ["https://www.linkedin.com/in/noraelkhalifi/"] }],
     image: [`${SITE_URL}/images/og-image.jpg`, ...["amal", "latifa"].map((k) => photoFile(k)).filter(Boolean).map((f) => `${SITE_URL}/${f}`)],
   };
   const amal = {
@@ -158,7 +158,7 @@ ${ART_LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${SITE_URL}$
 <link rel="icon" href="/favicon.ico" sizes="48x48" /><link rel="icon" href="/favicon.svg" type="image/svg+xml" /><link rel="apple-touch-icon" href="/apple-touch-icon.png" /><link rel="stylesheet" href="/styles.css" /><script type="application/ld+json">${ld}</script></head>
 <body><header class="site-header"><div class="container nav"><a href="${L.path}" class="brand"><span class="brand-mark"><img src="/favicon.svg" alt="" width="40" height="40" /></span><span class="brand-text"><span>${t["brand.name"]}</span><small>${t["brand.sub"]}</small></span></a></div></header>
 <main><article class="section"><div class="container narrow article">
-<img class="article-photo" src="/${a.photo}" alt="${attr(c.title.split("|")[0].trim())}" width="800" height="1000" />
+<img class="article-photo" src="/${a.photo}" alt="${a.photo.includes("office-general") ? "" : attr(c.title.split("|")[0].trim())}" width="800" height="1000" />
 <h1>${c.title}</h1>
 ${c.paras.map((p) => `<p>${p}</p>`).join("\n")}
 <ul class="checklist">${c.list.map((x) => `<li>${x}</li>`).join("")}</ul>
@@ -246,7 +246,8 @@ function render(lang) {
     amalMore: `<a class="map-link" href="${artPath(artLang(lang), "amal-elkhalfi")}">${ARTICLES.find((a) => a.slug === "amal-elkhalfi")[artLang(lang)].more}</a>`,
     amalSmall: photoFile("amal") ? `<img class="org-photo" src="/${photoFile("amal")}" alt="" width="96" height="120" loading="lazy" />` : "",
     latifaSmall: photoFile("latifa") ? `<img class="org-photo" src="/${photoFile("latifa")}" alt="" width="96" height="120" loading="lazy" />` : "",
-    noraPhoto: photoFile("nora") ? `<img class="org-photo" src="/${photoFile("nora")}" alt="${t["org.noraName"]}" width="96" height="120" loading="lazy" />` : "",
+    // Owner, 24 Dec 2026: no photo of Nora on this site, name only, with a general office photo.
+    noraPhoto: photoFile("office-general") ? `<img class="org-photo" src="/${photoFile("office-general")}" alt="" width="96" height="120" loading="lazy" />` : "",
   };
   return fill("template.html", t, vars, lang);
 }
@@ -361,7 +362,7 @@ ${faq("ar")}
 `;
 }
 
-const HOME_IMAGES = ["amal", "latifa", "nora"].map((k) => photoFile(k)).filter(Boolean).concat(["images/og-image.jpg", "images/logo-512.png"])
+const HOME_IMAGES = ["amal", "latifa"].map((k) => photoFile(k)).filter(Boolean).concat(["images/og-image.jpg", "images/logo-512.png"])
   .map((f) => `    <image:image><image:loc>${SITE_URL}/${f}</image:loc></image:image>\n`).join("");
 function sitemap() {
   const alts = Object.entries(LANGS)
@@ -479,14 +480,14 @@ for (const a of ARTICLES) for (const l of ART_LANGS) {
   fs.writeFileSync(path.join(OUT, "nora", "nora-nana-elkhalfi.vcf"), vcf);
   fs.writeFileSync(path.join(OUT, "nora", "index.html"), `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Nora Nana Elkhalfi | International PR & Law Consultant</title><meta name="description" content="Nora Nana Elkhalfi – International PR & Law Consultant: contracts, coordination and commercial law in Europe, the Middle East and the UK. Resorts Offers Collection.">
-<link rel="canonical" href="${SITE_URL}/nora/"><meta property="og:image" content="${SITE_URL}/images/nora-article.jpg"><link rel="icon" href="/favicon.svg">
+<link rel="canonical" href="${SITE_URL}/nora/"><meta property="og:image" content="${SITE_URL}/images/office-general.jpg"><link rel="icon" href="/favicon.svg">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
-<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "Person", name: "Nora Nana Elkhalfi", alternateName: ["Nora Elkhalfi", "NanaNorita"], jobTitle: "International PR & Law Consultant", image: `${SITE_URL}/images/nora-article.jpg`, url: `${SITE_URL}/nora/`, worksFor: [{ "@type": "LegalService", name: "Elkhalfi Avocates", url: SITE_URL }, { "@type": "Organization", name: "Resorts Offers Collection", url: "https://resortsoffers.com/en", email: "vip@resortsoffers.com", address: { "@type": "PostalAddress", streetAddress: "Hamdan Innovation Incubator (Hi2), Business Village, Building B, Port Saeed, Deira, P.O. Box 66166", addressLocality: "Dubai", addressCountry: "AE" } }], sameAs: ["https://www.linkedin.com/in/noraelkhalifi/", "https://www.instagram.com/nora_nana_elkhalfi/", "https://www.tiktok.com/@nana_norita"] })}</script>
+<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "Person", name: "Nora Nana Elkhalfi", alternateName: ["Nora Elkhalfi", "NanaNorita"], jobTitle: "International PR & Law Consultant", url: `${SITE_URL}/nora/`, worksFor: [{ "@type": "LegalService", name: "Elkhalfi Avocates", url: SITE_URL }, { "@type": "Organization", name: "Resorts Offers Collection", url: "https://resortsoffers.com/en", email: "vip@resortsoffers.com", address: { "@type": "PostalAddress", streetAddress: "Hamdan Innovation Incubator (Hi2), Business Village, Building B, Port Saeed, Deira, P.O. Box 66166", addressLocality: "Dubai", addressCountry: "AE" } }], sameAs: ["https://www.linkedin.com/in/noraelkhalifi/", "https://www.instagram.com/nora_nana_elkhalfi/", "https://www.tiktok.com/@nana_norita"] })}</script>
 <style>*{box-sizing:border-box}body{margin:0;font-family:Inter,sans-serif;background:#121a2c;color:#f4efe4;display:flex;justify-content:center}
-.w{max-width:440px;width:100%;padding:36px 22px 48px;text-align:center}.p{width:132px;height:132px;border-radius:50%;object-fit:cover;object-position:top;border:3px solid #c9a35a}
+.w{max-width:440px;width:100%;padding:36px 22px 48px;text-align:center}.p{width:132px;height:132px;border-radius:50%;object-fit:cover;object-position:bottom;border:3px solid #c9a35a}
 h1{font-family:'Cormorant Garamond',serif;font-size:2.2rem;margin:.6rem 0 .2rem}.t{color:#c9a35a;font-weight:600}.s{color:#bdb6a8;font-size:.9rem;margin:.3rem 0 1.4rem}
 .b{display:block;padding:14px;margin:10px 0;border:1.5px solid #c9a35a;border-radius:12px;color:#f4efe4;text-decoration:none;font-weight:600}.b.g{background:#c9a35a;color:#121a2c}</style></head>
-<body><div class="w"><img class="p" src="/images/nora-article.jpg" alt="Nora Nana Elkhalfi"><h1>Nora Nana Elkhalfi</h1>
+<body><div class="w"><img class="p" src="/images/office-general.jpg" alt=""><h1>Nora Nana Elkhalfi</h1>
 <div class="t">International PR &amp; Law Consultant</div><div class="s">Contracts · Coordination · Commercial law<br>Europe · Middle East · UK<br>Arabic · English · French · Spanish</div>
 <div class="s">For international clients: offices and companies in Morocco and the UAE · recruitment · employment contracts · property purchases · legalisation and apostille · powers of attorney</div>
 <div class="s"><b>Resorts Offers Collection</b><br>Hamdan Innovation Incubator (Hi2), Business Village, Building B, Port Saeed, Deira, P.O. Box 66166, Dubai, United Arab Emirates</div>

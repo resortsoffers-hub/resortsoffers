@@ -172,24 +172,81 @@ ${c.motto ? `<p class="article-motto">${c.motto}</p>` : ""}
 // Articles index page: /articles/ (AR), /fr/articles/, /en/articles/.
 const ART_T = { ar: ["مقالات", "تعرّفوا على فريق مكتب الخلفي للمحاماة.", "اقرأ المقال ←"], fr: ["Articles", "Découvrez l'équipe du cabinet Elkhalfi Avocates.", "Lire l'article →"], en: ["Articles", "Meet the team of Elkhalfi Avocates.", "Read the article →"] };
 const artIndexPath = (lang) => (lang === "ar" ? "/articles/" : `/${lang}/articles/`);
-function renderArticleIndex(lang) {
-  const t = T[lang], L = LANGS[lang], [h, lead, read] = ART_T[lang], url = SITE_URL + artIndexPath(lang);
-  const ORDER_SLUGS = ["amal-elkhalfi", "latifa-elkhalfi", "nora-elkhalfi"];
-  const list = [...ARTICLES].sort((a, b) => b.date.localeCompare(a.date) || ORDER_SLUGS.indexOf(a.slug) - ORDER_SLUGS.indexOf(b.slug));
+
+// Legal articles + flyer gallery (src/legal-articles.js).
+const LEGAL = require("./legal-articles.js");
+const LEGAL_T = {
+  ar: { h: "مقالات قانونية", lead: "أجوبة مختصرة عن أسئلة شائعة في القانون المغربي، مع منشورات المكتب.", team: "فريق المكتب", gallery: "معرض المنشورات", read: "اقرأ المقال ←", points: "النقاط الأساسية", faq: "أسئلة شائعة", flyer: "المنشور", more: "مقالات أخرى", area: "صفحة المجال", by: "مكتب الخلفي للمحاماة", updated: "آخر تحديث", back: "كل المقالات", note: "معلومة عامة لا تغني عن استشارة قانونية.", book: "حجز موعد", sep: "،" },
+  fr: { h: "Articles juridiques", lead: "Des réponses courtes aux questions fréquentes en droit marocain, avec les publications du cabinet.", team: "L'équipe du cabinet", gallery: "Galerie des publications", read: "Lire l'article →", points: "L'essentiel", faq: "Questions fréquentes", flyer: "La publication", more: "Autres articles", area: "Page du domaine", by: "Elkhalfi Avocates", updated: "Mis à jour le", back: "Tous les articles", note: "Information générale, qui ne remplace pas une consultation.", book: "Prendre rendez-vous" },
+  en: { h: "Legal articles", lead: "Short answers to common questions on Moroccan law, with the firm's publications.", team: "The team", gallery: "Gallery of publications", read: "Read the article →", points: "Key points", faq: "Frequently asked questions", flyer: "The publication", more: "Other articles", area: "Practice areas", by: "Elkhalfi Avocates", updated: "Updated", back: "All articles", note: "General information, not legal advice.", book: "Book an appointment" },
+};
+const flyerSrc = (f) => `/images/flyers/${f[1]}.jpg`;
+// Flyer in the page's language first, then the other languages.
+const flyersFor = (a, lang) => [...a.flyers].sort((x, y) => (y[2] === lang) - (x[2] === lang));
+const longDate = (d, lang) => new Intl.DateTimeFormat(lang === "ar" ? "ar-MA" : lang === "en" ? "en-GB" : lang, { day: "numeric", month: "long", year: "numeric" }).format(new Date(d));
+const langNav = (lang, pathOf) => `<nav class="lang-mini" aria-label="Language">${ART_LANGS.map((l) => `<a href="${pathOf(l)}" hreflang="${l}" lang="${l}"${l === lang ? ' class="active" aria-current="page"' : ""}>${LANGS[l].label}</a>`).join("")}</nav>`;
+const figure = (f) => `<figure class="flyer"><img src="${flyerSrc(f)}" alt="${attr(f[3])}" lang="${f[2]}" width="1080" height="1350" loading="lazy" /><figcaption lang="${f[2]}" dir="${LANGS[f[2]].dir}">${f[3]}</figcaption></figure>`;
+function legalHead(lang, { title, desc, url, img, pathOf, ld, type }) {
   return `<!DOCTYPE html>
-<html lang="${lang}" dir="${L.dir}"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>${h} | ${t["brand.full"]}</title><meta name="description" content="${attr(lead)}" /><link rel="canonical" href="${url}" />
-${ART_LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${SITE_URL}${artIndexPath(l)}" />`).join("\n")}
+<html lang="${lang}" dir="${LANGS[lang].dir}"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>${title}</title><meta name="description" content="${attr(desc)}" /><meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" /><link rel="canonical" href="${url}" />
+${ART_LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${SITE_URL}${pathOf(l)}" />`).join("\n")}
+<link rel="alternate" hreflang="x-default" href="${SITE_URL}${pathOf("ar")}" />
+<meta property="og:type" content="${type}" /><meta property="og:site_name" content="${attr(T[lang]["brand.full"])}" /><meta property="og:locale" content="${LANGS[lang].og}" /><meta property="og:title" content="${attr(title)}" /><meta property="og:description" content="${attr(desc)}" /><meta property="og:url" content="${url}" /><meta property="og:image" content="${img}" /><meta name="twitter:card" content="summary_large_image" />
 <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
-<link rel="icon" href="/favicon.ico" sizes="48x48" /><link rel="icon" href="/favicon.svg" type="image/svg+xml" /><link rel="apple-touch-icon" href="/apple-touch-icon.png" /><link rel="stylesheet" href="/styles.css" /></head>
-<body><header class="site-header"><div class="container nav"><a href="${L.path}" class="brand"><span class="brand-mark"><img src="/favicon.svg" alt="" width="40" height="40" /></span><span class="brand-text"><span>${t["brand.name"]}</span><small>${t["brand.sub"]}</small></span></a></div></header>
+<link rel="icon" href="/favicon.ico" sizes="48x48" /><link rel="icon" href="/favicon.svg" type="image/svg+xml" /><link rel="apple-touch-icon" href="/apple-touch-icon.png" /><link rel="stylesheet" href="/styles.css?v=5" /><script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": ld }).replace(/</g, "\\u003c")}</script></head>
+<body><header class="site-header"><div class="container nav"><a href="${LANGS[lang].path}" class="brand"><span class="brand-mark"><img src="/favicon.svg" alt="" width="40" height="40" /></span><span class="brand-text"><span>${T[lang]["brand.name"]}</span><small>${T[lang]["brand.sub"]}</small></span></a>${langNav(lang, pathOf)}</div></header>`;
+}
+const legalFoot = (lang) => `<footer class="site-footer"><div class="container disclaimer"><p>${LEGAL_T[lang].note}</p><p>&copy; ${new Date().getFullYear()} ${T[lang]["brand.full"]}</p></div></footer></body></html>`;
+const FIRM_LD = { "@type": "LegalService", "@id": SITE_URL + "/#firm", name: "Elkhalfi Avocates", url: SITE_URL + "/", image: `${SITE_URL}/images/logo-512.png`, address: { "@type": "PostalAddress", streetAddress: "42, rue Abdelkrim Diouri, avenue de Madagascar", addressLocality: "Rabat", addressCountry: "MA" } };
+const imageLd = (f) => ({ "@type": "ImageObject", contentUrl: SITE_URL + flyerSrc(f), url: SITE_URL + flyerSrc(f), caption: f[3], inLanguage: f[2], width: 1080, height: 1350, creator: { "@id": SITE_URL + "/#firm" } });
+function renderLegal(a, lang) {
+  const x = LEGAL_T[lang], c = a[lang], L = LANGS[lang], pathOf = (l) => artPath(l, a.slug), url = SITE_URL + pathOf(lang), fs_ = flyersFor(a, lang);
+  const page = PAGES.find((p) => p.slug === a.area);
+  const areaLink = page && page[lang] ? `<a href="${areaPath(lang, a.area)}">${page[lang].name}</a>` : `<a href="${L.path}#domaines">${x.area}</a>`;
+  const ld = [FIRM_LD,
+    { "@type": "Article", "@id": url + "#article", headline: c.title, description: c.answer, image: fs_.map(imageLd), datePublished: a.date, dateModified: a.date, inLanguage: lang, author: { "@id": SITE_URL + "/#firm" }, publisher: { "@id": SITE_URL + "/#firm" }, mainEntityOfPage: url },
+    { "@type": "FAQPage", inLanguage: lang, mainEntity: [[c.title, c.answer], ...c.faq].map(([q, r]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: r } })) },
+    { "@type": "BreadcrumbList", itemListElement: [[T[lang]["brand.full"], L.path], [x.h, artIndexPath(lang)], [c.title, pathOf(lang)]].map(([name, p], i) => ({ "@type": "ListItem", position: i + 1, name, item: SITE_URL + p })) }];
+  return `${legalHead(lang, { title: `${c.title} | ${x.by}`, desc: c.answer, url, img: SITE_URL + flyerSrc(fs_[0]), pathOf, ld, type: "article" })}
+<main><article class="section legal"><div class="container narrow article">
+<p class="legal-meta"><a href="${artIndexPath(lang)}">${x.back}</a> · ${areaLink} · <time datetime="${a.date}">${x.updated} ${longDate(a.date, lang)}</time></p>
+<h1>${c.title}</h1>
+<p class="legal-answer">${c.answer}</p>
+<h2>${x.points}</h2>
+<ul class="legal-points">${c.points.map((p) => `<li>${p}</li>`).join("")}</ul>
+<h2>${x.faq}</h2>
+${c.faq.map(([q, r]) => `<h3>${q}</h3>\n<p>${r}</p>`).join("\n")}
+<p><a class="btn" href="${L.path}#contact">${x.book}</a></p>
+<h2>${x.flyer}</h2>
+<div class="flyers">
+${fs_.map(figure).join("\n")}
+</div>
+<h2>${x.more}</h2>
+<ul class="legal-more">${LEGAL.filter((o) => o !== a).sort((p, q) => (q.area === a.area) - (p.area === a.area)).slice(0, 5).map((o) => `<li><a href="${artPath(lang, o.slug)}">${o[lang].title}</a></li>`).join("")}</ul>
+</div></article></main>
+${legalFoot(lang)}`;
+}
+function renderLegalIndex(lang) {
+  const x = LEGAL_T[lang], url = SITE_URL + artIndexPath(lang), all = LEGAL.flatMap((a) => flyersFor(a, lang).map((f) => [f, a]));
+  const order = ["amal-elkhalfi", "latifa-elkhalfi", "nora-elkhalfi"];
+  const ld = [FIRM_LD, { "@type": "CollectionPage", name: x.h, description: x.lead, url, inLanguage: lang, publisher: { "@id": SITE_URL + "/#firm" }, mainEntity: { "@type": "ItemList", itemListElement: LEGAL.map((a, i) => ({ "@type": "ListItem", position: i + 1, name: a[lang].title, url: SITE_URL + artPath(lang, a.slug) })) } },
+    { "@type": "ImageGallery", name: x.gallery, inLanguage: lang, image: all.map(([f]) => imageLd(f)) }];
+  return `${legalHead(lang, { title: `${x.h} | ${T[lang]["brand.full"]}`, desc: x.lead, url, img: SITE_URL + "/images/og-image.jpg", pathOf: artIndexPath, ld, type: "website" })}
 <main><section class="section"><div class="container">
-<div class="section-head"><h1 class="display" style="color:var(--navy)">${h}</h1><p>${lead}</p></div>
-<div class="posts">
-${list.map((a) => `<a class="post" href="${artPath(lang, a.slug)}"><img src="/${a.photo}" alt="" width="800" height="1000" loading="lazy" /><p><b>${a[lang].title}</b><br /><span class="map-link">${read}</span></p></a>`).join("\n")}
-</div></div></section></main>
-<footer class="site-footer"><div class="container disclaimer"><p>&copy; ${new Date().getFullYear()} ${t["brand.full"]}</p></div></footer></body></html>`;
+<div class="section-head"><h1 class="display" style="color:var(--navy)">${x.h}</h1><p>${x.lead}</p><p><a class="btn" href="#gallery" style="margin-top:1.2rem">${x.gallery}</a></p></div>
+<div class="legal-list">
+${LEGAL.map((a) => `<article><h2><a href="${artPath(lang, a.slug)}">${a[lang].title}</a></h2><p>${a[lang].answer}</p><a class="map-link" href="${artPath(lang, a.slug)}" aria-label="${attr(a[lang].title)}">${x.read}</a></article>`).join("\n")}
+</div></div></section>
+<section class="section section-alt" id="gallery"><div class="container"><div class="section-head"><h2>${x.gallery}</h2></div>
+<div class="flyers flyers-wide">
+${all.map(([f, a]) => `<a href="${artPath(ART_LANGS.includes(f[2]) ? f[2] : lang, a.slug)}">${figure(f)}</a>`).join("\n")}
+</div></div></section>
+<section class="section"><div class="container"><div class="section-head"><h2>${x.team}</h2></div>
+<ul class="legal-more">${[...ARTICLES].sort((a, b) => order.indexOf(a.slug) - order.indexOf(b.slug)).map((a) => `<li><a href="${artPath(lang, a.slug)}">${a[lang].title}</a></li>`).join("")}</ul>
+</div></section></main>
+${legalFoot(lang)}`;
 }
 
 // Google review link: paste the "Ask for reviews" link from the Google Business Profile here.
@@ -351,6 +408,9 @@ ${list("ar")}
 ## Practice area pages
 ${PAGES.map((p) => `- ${p.fr.name} / ${p.ar.name}: ${SITE_URL}${areaPath("fr", p.slug)} , ${SITE_URL}${areaPath("ar", p.slug)}\n  ${p.fr.intro}`).join("\n")}
 
+## Legal articles
+${ART_LANGS.map((l) => LEGAL.map((a) => `### ${a[l].title}\n${a[l].answer}\n${a[l].points.map((p) => `- ${p}`).join("\n")}\n${SITE_URL}${artPath(l, a.slug)}`).join("\n\n")).join("\n\n")}
+
 ## FAQ
 ${faq("en")}
 
@@ -375,6 +435,7 @@ function sitemap() {
   const urls = Object.values(LANGS)
     .map((v) => `  <url>\n    <loc>${SITE_URL}${v.path}</loc>\n    <lastmod>${today}</lastmod>\n${alts}\n${HOME_IMAGES}  </url>`).concat(areaUrls)
     .concat(ART_LANGS.map((l) => `  <url>\n    <loc>${SITE_URL}${artIndexPath(l)}</loc>\n    <lastmod>${today}</lastmod>\n  </url>`))
+    .concat(LEGAL.flatMap((a) => ART_LANGS.map((l) => `  <url>\n    <loc>${SITE_URL}${artPath(l, a.slug)}</loc>\n    <lastmod>${a.date}</lastmod>\n${ART_LANGS.map((h) => `    <xhtml:link rel="alternate" hreflang="${h}" href="${SITE_URL}${artPath(h, a.slug)}"/>`).join("\n")}\n${a.flyers.map((f) => `    <image:image><image:loc>${SITE_URL}${flyerSrc(f)}</image:loc></image:image>`).join("\n")}\n  </url>`)))
     .concat(ARTICLES.flatMap((a) => ART_LANGS.map((l) => `  <url>\n    <loc>${SITE_URL}${artPath(l, a.slug)}</loc>\n    <lastmod>${a.date}</lastmod>\n    <image:image><image:loc>${SITE_URL}/${a.photo}</image:loc></image:image>\n  </url>`))).join("\n");
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
@@ -465,7 +526,12 @@ for (const [dir, url, title] of [["map", MAP_URL, "Map"], ["review", REVIEW_URL,
 }
 for (const l of ART_LANGS) {
   fs.mkdirSync(path.join(OUT, artIndexPath(l)), { recursive: true });
-  fs.writeFileSync(path.join(OUT, artIndexPath(l), "index.html"), renderArticleIndex(l));
+  fs.writeFileSync(path.join(OUT, artIndexPath(l), "index.html"), renderLegalIndex(l));
+}
+for (const a of LEGAL) for (const l of ART_LANGS) {
+  const dir = path.join(OUT, artPath(l, a.slug));
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, "index.html"), renderLegal(a, l));
 }
 for (const a of ARTICLES) for (const l of ART_LANGS) {
   const dir = path.join(OUT, artPath(l, a.slug));

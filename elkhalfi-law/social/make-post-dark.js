@@ -77,6 +77,8 @@ const POSTS = {
     points: ["Dans la rue, par téléphone ou message", "1 à 6 mois de prison et une amende", "Peine aggravée si la victime est mineure"] },
   "harassment-en": { dir: "ltr", k: "Criminal Code · art. 503-1-1", title: "Harassment<br><span>is a crime</span>",
     points: ["In the street, by phone or message", "1 to 6 months in prison and a fine", "Heavier penalty if the victim is a minor"] },
+  "polygamy-ar": { dir: "rtl", k: "مدونة الأسرة · المادتان <bdi dir=\"ltr\">40</bdi> و<bdi dir=\"ltr\">41</bdi>", title: "تعدد الزوجات<br><span>بإذن المحكمة فقط</span>",
+    points: ["ممنوع إذا خيف عدم العدل", "ممنوع إذا اشترطت الزوجة ذلك", "يلزمه مبرر استثنائي وموارد كافية"] },
   "childsupport-ar": { dir: "rtl", k: "مدونة الأسرة · المادة <bdi dir=\"ltr\">198</bdi>", title: "نفقة الأطفال<br><span>إلى متى؟</span>",
     points: ["إلى سن الرشد (18 سنة)", "إلى 25 سنة لمن يتابع دراسته", "البنت إلى أن تتزوج أو تكسب"] },
   "custody-ar": { dir: "rtl", k: "مدونة الأسرة · المادة <bdi dir=\"ltr\">171</bdi>", title: "الحضانة<br><span>لمن تكون؟</span>",

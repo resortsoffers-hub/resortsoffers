@@ -49,7 +49,7 @@ const ORDER = ["ar", "fr", "en", "es", "de", "nl", "zh", "ru"]; // order of the 
 
 const stripTags = (s) => s.replace(/<mark class="todo">[\s\S]*?<\/mark>/g, "").replace(/<br\s*\/?>/g, ", ").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
 const attr = (s) => stripTags(s).replace(/&(?!amp;)/g, "&amp;").replace(/"/g, "&quot;");
-const ICONS = ["⚖", "✎", "⌂", "◈", "⛨", "⚒", "▣", "⛟", "✦"];
+const noEmoji = (s) => s.replace(/[\p{Extended_Pictographic}\u{1F3FB}-\u{1F3FF}\u200D\uFE0F]/gu, "").replace(/ {2,}/g, " ").trim();
 
 function jsonLd(lang) {
   const t = T[lang];
@@ -120,7 +120,8 @@ const socialLinks = () => SOCIAL.length
 // Latest social posts shown on the home page, in the page's language (EN for es/de/nl).
 const POSTS = require("../social/captions-short.js").filter((c) => c.date).sort((a, b) => b.date.localeCompare(a.date));
 const POSTS_T = { ar: "آخر منشوراتنا", fr: "Nos dernières publications", en: "Latest posts", es: "Últimas publicaciones", de: "Neueste Beiträge", nl: "Laatste berichten", zh: "最新动态", ru: "Последние публикации" };
-const postText = (t) => t.split("\n").filter((l) => !/^(📩|#)/.test(l.trim())).join(" ");
+const ALL_ARTICLES = { ar: "كل المقالات", fr: "Tous les articles", en: "All articles", es: "Todos los artículos (en inglés)", de: "Alle Artikel (auf Englisch)", nl: "Alle artikelen (in het Engels)", zh: "全部文章（英文）", ru: "Все статьи (на английском)" };
+const postText = (t) => t.split("\n").filter((l) => !/^(📩|#)/.test(l.trim())).map(noEmoji).filter(Boolean).join(" ");
 function postsBlock(lang) {
   const want = ["ar", "fr"].includes(lang) ? lang : "en";
   const list = POSTS.filter((c) => c.id.toLowerCase().startsWith(want)).slice(0, 3);
@@ -132,6 +133,7 @@ function postsBlock(lang) {
         <div class="posts">
 ${list.map((c) => `          <article class="post"><img src="/images/posts/${c.img.replace(/\.png$/, ".jpg")}" alt="" width="1080" height="1350" loading="lazy" /><time datetime="${c.date}">${dfmt.format(new Date(c.date))}</time><p>${postText(c.text)}</p></article>`).join("\n")}
         </div>
+        <p class="center"><a class="btn btn-line" href="${artIndexPath(artLang(lang))}">${ALL_ARTICLES[lang]}</a></p>
       </div>
     </section>`;
 }
@@ -266,10 +268,10 @@ function render(lang) {
     langLinks: ORDER.map((l) =>
       `<a href="${LANGS[l].path}" hreflang="${l}" lang="${l}" title="${LANGS[l].label}"${l === lang ? ' class="active" aria-current="page"' : ""}>${LANGS[l].short}</a>`
     ).join(""),
-    langOptions: ORDER.map((l) => `<option value="${LANGS[l].path}"${l === lang ? " selected" : ""}>🌐 ${LANGS[l].label}</option>`).join(""),
+    langOptions: ORDER.map((l) => `<option value="${LANGS[l].path}"${l === lang ? " selected" : ""}>${LANGS[l].label}</option>`).join(""),
     areaCards: AREAS[lang]
       .map(([title, desc], i) => {
-        const inner = `<div class="icon" aria-hidden="true">${ICONS[i]}</div><h3>${title}</h3><p>${desc}</p>`;
+        const inner = `<h3>${title}</h3><p>${desc}</p>`;
         return PAGES[i] && PAGES[i][lang]
           ? `          <a class="card card-link" href="${areaPath(lang, PAGES[i].slug)}">${inner}<span class="more">${MORE[lang]}</span></a>`
           : `          <article class="card">${inner}</article>`;
@@ -277,11 +279,15 @@ function render(lang) {
       .join("\n"),
     topicOptions: AREAS[lang].map(([title]) => `              <option>${title}</option>`)
       .concat(`              <option>${t["form.other"]}</option>`).join("\n"),
-    faqItems: FAQ[lang]
-      .map(([q, a]) => q.startsWith("# ")
-        ? `        <h3 class="faq-group">${q.slice(2)}</h3>`
-        : `        <details>\n          <summary><h3>${q}</h3></summary>\n          <p>${a}</p>\n        </details>`)
-      .join("\n"),
+    // Questions sit inside their topic; the first topic is open.
+    faqItems: (() => {
+      const groups = [];
+      for (const [q, a] of FAQ[lang]) {
+        if (q.startsWith("# ")) groups.push([q.slice(2), []]);
+        else { if (!groups.length) groups.push([T[lang]["faq.eyebrow"], []]); groups[groups.length - 1][1].push([q, a]); }
+      }
+      return groups.map(([g, list], i) => `        <details class="topic"${i ? "" : " open"}>\n          <summary><h3>${g}</h3><span class="count">${list.length}</span></summary>\n${list.map(([q, a]) => `          <details><summary><h4>${q}</h4></summary><p>${a}</p></details>`).join("\n")}\n        </details>`).join("\n");
+    })(),
     jsonld: jsonLd(lang),
     reviewBlock: reviewBlock(t),
     // Owner, 17 Dec 2026: one general lawyer photo in the hero (not a portrait of Amal, so no name under it).
@@ -348,7 +354,7 @@ function renderArea(lang, page) {
       const href = AREA_LANGS.includes(l) ? areaPath(l, page.slug) : LANGS[l].path;
       return `<a href="${href}" hreflang="${l}" lang="${l}" title="${LANGS[l].label}"${l === lang ? ' class="active" aria-current="page"' : ""}>${LANGS[l].short}</a>`;
     }).join(""),
-    langOptions: ORDER.map((l) => { const href = AREA_LANGS.includes(l) ? areaPath(l, page.slug) : LANGS[l].path; return `<option value="${href}"${l === lang ? " selected" : ""}>🌐 ${LANGS[l].label}</option>`; }).join(""),
+    langOptions: ORDER.map((l) => { const href = AREA_LANGS.includes(l) ? areaPath(l, page.slug) : LANGS[l].path; return `<option value="${href}"${l === lang ? " selected" : ""}>${LANGS[l].label}</option>`; }).join(""),
     items: a.items.map((i) => `            <li>${i}</li>`).join("\n"),
     faqItems: a.faq.map(([q, ans]) => `        <details>\n          <summary><h3>${q}</h3></summary>\n          <p>${ans}</p>\n        </details>`).join("\n"),
     others: PAGES.filter((p) => p !== page).map((p) => `          <a href="${areaPath(lang, p.slug)}">${p[lang].name}</a>`).join("\n"),
@@ -535,10 +541,11 @@ console.log(`Built ${Object.keys(LANGS).length + PAGES.length * AREA_LANGS.lengt
 // Cache-busting for replaced photos (owner, 17 Dec 2026): phones kept the old portraits.
 {
   const IMGV = "5";
+  const CSSV = require("crypto").createHash("md5").update(fs.readFileSync(path.join(ROOT, "styles.css"))).digest("hex").slice(0, 8);
   const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]));
   for (const f of walk(OUT).filter((f) => /\.(html|xml|txt)$/.test(f))) {
     const s = fs.readFileSync(f, "utf8");
-    const t = s.replace(/images\/(amal|og-image)\.jpg(?!\?v=)/g, `images/$1.jpg?v=${IMGV}`);
+    const t = s.replace(/href="\/styles\.css[^"]*"/g, `href="/styles.css?v=${CSSV}"`).replace(/images\/(amal|og-image)\.jpg(?!\?v=)/g, `images/$1.jpg?v=${IMGV}`);
     if (t !== s) fs.writeFileSync(f, t);
   }
 }

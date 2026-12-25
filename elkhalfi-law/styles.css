@@ -326,3 +326,63 @@ a.post { color: inherit; text-decoration: none; }
 .flyer figcaption { font-size: .85rem; color: var(--muted); padding-top: .6rem; line-height: 1.6; }
 @media (max-width: 560px) { .flyers-wide { grid-template-columns: 1fr 1fr; gap: .9rem; } .flyers-wide figcaption { font-size: .78rem; } }
 .team-solo { grid-template-columns: minmax(0, 640px); justify-content: center; }
+
+/* Home page layout, 25 Dec 2026 */
+.section { padding: clamp(3rem, 6vw, 5rem) 0; }
+.section-head { margin-bottom: 2rem; }
+.center { text-align: center; margin-top: 2rem; }
+.btn-line { background: transparent; color: var(--navy); border-color: var(--gold); }
+.btn-line:hover { color: var(--white); }
+.hero { padding: clamp(2.2rem, 6vw, 5rem) 0; background: var(--navy); }
+html[dir="rtl"] .hero { background: var(--navy); }
+.hero-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 3.5rem; align-items: center; }
+.hero .display { font-size: clamp(2.1rem, 4.4vw, 3.4rem); }
+.hero-actions { margin-bottom: 0; }
+.hero-photo { margin: 0; max-width: none; }
+.hero-photo img { border: 0; }
+.card { padding: 1.4rem 1.6rem; }
+.card h3 { margin-bottom: .2rem; }
+.lawyer { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+.lawyer .role { color: var(--gold); font-weight: 600; margin-bottom: .8rem; }
+.lawyer .promise { font-family: var(--serif); font-size: 1.45rem; line-height: 1.6; color: var(--navy); border-inline-start: 3px solid var(--gold); padding-inline-start: 1.1rem; margin-top: 1.5rem; }
+.principles > div { display: grid; grid-template-columns: 7.5rem 1fr; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+.principles > div:last-child { border-bottom: 0; }
+.principles dt { font-family: var(--serif); font-size: 1.25rem; font-weight: 700; color: var(--navy); }
+.principles dd { color: var(--muted); }
+.topic > summary h3 { font-family: var(--serif); font-size: 1.35rem; font-weight: 700; }
+.topic .count { margin-inline-start: auto; color: var(--muted); font-size: .85rem; }
+.topic details { border: 0; border-top: 1px solid var(--line); border-radius: 0; margin: 0; padding: 0; }
+.topic details summary { padding: .9rem 0; }
+.topic h4 { font-family: var(--sans); font-size: 1rem; font-weight: 500; color: var(--ink); line-height: 1.6; }
+.topic > summary::after { content: "+"; }
+.topic[open] > details:not([open]) > summary::after { transform: none; }
+.contact-grid { grid-template-columns: 1fr 1.15fr; grid-template-rows: auto 1fr; gap: 2rem 4rem; }
+.contact-form { grid-column: 2; grid-row: 1 / span 2; }
+.contact-info { grid-column: 1; }
+.contact-list { margin-top: 0; }
+@media (max-width: 960px) {
+  .hero-grid, .lawyer { grid-template-columns: 1fr; gap: 1.8rem; }
+  .contact-grid { grid-template-columns: 1fr; grid-template-rows: none; gap: 2rem; }
+  .contact-form, .contact-info { grid-column: 1; grid-row: auto; }
+}
+@media (max-width: 560px) {
+  .section { padding: 2.6rem 0; }
+  .section-head { margin-bottom: 1.4rem; }
+  .hero .lead { margin-bottom: 1.4rem; }
+  .cards { grid-template-columns: 1fr; gap: 0; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); }
+  .card { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding: .95rem 1.1rem; }
+  .card:last-child { border-bottom: 0; }
+  .card:hover { transform: none; box-shadow: none; }
+  .card h3 { font-size: 1.15rem; }
+  .card p { font-size: .9rem; }
+  .card-link { position: relative; padding-inline-end: 2.4rem; }
+  .card-link .more { display: none; }
+  .card-link::after { content: "\2192"; position: absolute; inset-inline-end: 1.1rem; top: 50%; transform: translateY(-50%); color: var(--gold); }
+  html[dir="rtl"] .card-link::after { content: "\2190"; }
+  .lawyer .promise { font-size: 1.25rem; }
+  .principles > div { grid-template-columns: 5.5rem 1fr; padding: .8rem 0; }
+  .posts { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: .9rem; margin-inline: -4%; padding: .2rem 4% .8rem; }
+  .post { flex: 0 0 76%; scroll-snap-align: center; }
+  .contact-form { padding: 1.3rem; }
+}
+.section-head { max-width: 760px; } h2, .display { text-wrap: balance; }

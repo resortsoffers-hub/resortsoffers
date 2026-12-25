@@ -10,4 +10,5 @@ Static website for Dr. Amal Elkhalfi, Rabat.
 
 ## Only Amal on elkhalfiavocates.com (owner, 25 Dec 2026)
 - Never name Latifa or Nora on the site or in its posts, in any language, image or caption: they may not be presented as part of the office.
-- Amal bio: only that she holds a doctorate. No France, no return to Morocco, no family. Texts are in elkhalfi-law/src/lawyer.js.
+- Amal bio: only that she holds a doctorate from France. Nothing about living or working there, returning to Morocco, or family. Texts are in elkhalfi-law/src/lawyer.js.
+- Home page order (25 Dec 2026): hero, practice areas, lawyer, posts, questions, contact. No icons or emoji on the site.

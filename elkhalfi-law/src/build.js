@@ -25,6 +25,12 @@ const PAGES = require("./areas");
   Object.assign(T, zr.T); Object.assign(AREAS, zr.AREAS); Object.assign(FAQ, zr.FAQ);
 }
 
+// Amal only (owner, 25 Dec 2026).
+{
+  const solo = require("./lawyer");
+  for (const l of Object.keys(solo)) Object.assign(T[l], solo[l]);
+}
+
 const SITE_URL = (process.env.SITE_URL || "https://elkhalfiavocates.com").replace(/\/$/, "");
 const ROOT = path.join(__dirname, "..");
 const OUT = path.join(ROOT, "site");
@@ -66,8 +72,8 @@ function jsonLd(lang) {
     openingHours: "Mo-Fr 09:00-18:00",
     areaServed: { "@type": "Country", name: "Morocco" },
     knowsAbout: AREAS[lang].map(([a]) => a),
-    employee: [{ "@id": SITE_URL + "/#amal" }, { "@id": SITE_URL + "/#latifa" }, { "@type": "Person", name: "Nora Nana Elkhalfi", alternateName: ["Nora Elkhalfi", "Nora Nana EL khalfi"], jobTitle: "International PR & Law Consultant", url: `${SITE_URL}/en/nora-elkhalfi/`, sameAs: ["https://www.linkedin.com/in/noraelkhalifi/"] }],
-    image: [`${SITE_URL}/images/og-image.jpg`, ...["amal", "latifa"].map((k) => photoFile(k)).filter(Boolean).map((f) => `${SITE_URL}/${f}`)],
+    employee: [{ "@id": SITE_URL + "/#amal" }],
+    image: [`${SITE_URL}/images/og-image.jpg`, ...["amal"].map((k) => photoFile(k)).filter(Boolean).map((f) => `${SITE_URL}/${f}`)],
   };
   const amal = {
     "@type": "Person",
@@ -80,16 +86,6 @@ function jsonLd(lang) {
     worksFor: { "@id": SITE_URL + "/#firm" },
     ...(SOCIAL.length ? { sameAs: SOCIAL.map(([, u]) => u) } : {}),
   };
-  const latifa = {
-    "@type": "Person",
-    "@id": SITE_URL + "/#latifa",
-    name: "Latifa El Khalfi",
-    alternateName: ["لطيفة الخلفي", "Maître Latifa El Khalfi", "Latifa Elkhalfi"],
-    jobTitle: stripTags(t["latifa.role"]),
-    ...(photoFile("latifa") ? { image: `${SITE_URL}/${photoFile("latifa")}` } : {}),
-    description: stripTags(t["latifa.bio"]),
-    worksFor: { "@id": SITE_URL + "/#firm" },
-  };
   const faq = {
     "@type": "FAQPage",
     inLanguage: lang,
@@ -99,10 +95,10 @@ function jsonLd(lang) {
       acceptedAnswer: { "@type": "Answer", text: a },
     })),
   };
-  return JSON.stringify({ "@context": "https://schema.org", "@graph": [firm, amal, latifa, faq] }).replace(/</g, "\\u003c");
+  return JSON.stringify({ "@context": "https://schema.org", "@graph": [firm, amal, faq] }).replace(/</g, "\\u003c");
 }
 
-// Lawyer photo: drop images/amal.jpg or images/latifa.jpg into elkhalfi-law/ and it is used automatically.
+// Lawyer photo: drop images/amal.jpg into elkhalfi-law/ and it is used automatically.
 const photoFile = (key) => ["jpg", "jpeg", "png", "webp"].map((e) => `images/${key}.${e}`).find((f) => fs.existsSync(path.join(ROOT, f)));
 function photo(key, name, initials) {
   const f = photoFile(key);
@@ -230,7 +226,6 @@ ${legalFoot(lang)}`;
 }
 function renderLegalIndex(lang) {
   const x = LEGAL_T[lang], url = SITE_URL + artIndexPath(lang), all = LEGAL.flatMap((a) => flyersFor(a, lang).map((f) => [f, a]));
-  const order = ["amal-elkhalfi", "latifa-elkhalfi", "nora-elkhalfi"];
   const ld = [FIRM_LD, { "@type": "CollectionPage", name: x.h, description: x.lead, url, inLanguage: lang, publisher: { "@id": SITE_URL + "/#firm" }, mainEntity: { "@type": "ItemList", itemListElement: LEGAL.map((a, i) => ({ "@type": "ListItem", position: i + 1, name: a[lang].title, url: SITE_URL + artPath(lang, a.slug) })) } },
     { "@type": "ImageGallery", name: x.gallery, inLanguage: lang, image: all.map(([f]) => imageLd(f)) }];
   return `${legalHead(lang, { title: `${x.h} | ${T[lang]["brand.full"]}`, desc: x.lead, url, img: SITE_URL + "/images/og-image.jpg", pathOf: artIndexPath, ld, type: "website" })}
@@ -243,9 +238,7 @@ ${LEGAL.map((a) => `<article><h2><a href="${artPath(lang, a.slug)}">${a[lang].ti
 <div class="flyers flyers-wide">
 ${all.map(([f, a]) => `<a href="${artPath(ART_LANGS.includes(f[2]) ? f[2] : lang, a.slug)}">${figure(f)}</a>`).join("\n")}
 </div></div></section>
-<section class="section"><div class="container"><div class="section-head"><h2>${x.team}</h2></div>
-<ul class="legal-more">${[...ARTICLES].sort((a, b) => order.indexOf(a.slug) - order.indexOf(b.slug)).map((a) => `<li><a href="${artPath(lang, a.slug)}">${a[lang].title}</a></li>`).join("")}</ul>
-</div></section></main>
+</main>
 ${legalFoot(lang)}`;
 }
 
@@ -291,20 +284,12 @@ function render(lang) {
       .join("\n"),
     jsonld: jsonLd(lang),
     reviewBlock: reviewBlock(t),
-    // Owner, 17 Dec 2026: one general lawyer photo in the hero (not a portrait of Amal or Latifa, so no names under it).
+    // Owner, 17 Dec 2026: one general lawyer photo in the hero (not a portrait of Amal, so no name under it).
     heroTeam: fs.existsSync(path.join(ROOT, "images", "hero-lawyer.jpg")) ? `<div class="hero-photo"><img src="/images/hero-lawyer.jpg?v=1" alt="" width="800" height="600" /></div>` : "",
     social: socialLinks(),
     articlesLink: `<a href="${artIndexPath(artLang(lang))}">${ART_T[artLang(lang)][0]}</a>`,
     postsBlock: postsBlock(lang),
     amalPhoto: photo("amal", t["amal.name"], "AE"),
-    latifaPhoto: photo("latifa", t["latifa.name"], "LE"),
-    latifaMore: `<a class="map-link" href="${artPath(artLang(lang), "latifa-elkhalfi")}">${ARTICLES.find((a) => a.slug === "latifa-elkhalfi")[artLang(lang)].more}</a>`,
-    noraMore: `<a class="map-link" href="${artPath(artLang(lang), "nora-elkhalfi")}">${ARTICLES.find((a) => a.slug === "nora-elkhalfi")[artLang(lang)].more}</a>`,
-    amalMore: `<a class="map-link" href="${artPath(artLang(lang), "amal-elkhalfi")}">${ARTICLES.find((a) => a.slug === "amal-elkhalfi")[artLang(lang)].more}</a>`,
-    amalSmall: `<div class="org-photo org-logo"><img src="/favicon.svg" alt="" width="56" height="56" /></div>`,
-    latifaSmall: `<div class="org-photo org-logo"><img src="/favicon.svg" alt="" width="56" height="56" /></div>`,
-    // Owner, 24 Dec 2026: no photo of Nora on this site, name only, with a general office photo.
-    noraPhoto: `<div class="org-photo org-logo"><img src="/favicon.svg" alt="" width="56" height="56" /></div>`,
   };
   return fill("template.html", t, vars, lang);
 }
@@ -328,14 +313,14 @@ const MORE = { ar: "اقرأ المزيد ←", fr: "En savoir plus →", en: ""
 const areaPath = (lang, slug) => `${LANGS[lang].path}${slug}/`;
 const LABELS = {
   ar: {
-    services: "خدماتنا", servicesTitle: "ما نقوم به في هذا المجال", lawyers: "المحاميتان",
-    lawyersText: "الأستاذة آمال الخلفي والأستاذة لطيفة الخلفي، محاميتان.",
+    services: "خدماتنا", servicesTitle: "ما نقوم به في هذا المجال", lawyers: "المحامية",
+    lawyersText: "الدكتورة آمال الخلفي، محامية.",
     faqTitle: "أسئلة شائعة", others: "مجالات أخرى",
     note: "المعلومات الواردة في هذه الصفحة عامة ولا تغني عن استشارة قانونية تراعي وضعيتكم الخاصة.",
   },
   fr: {
-    services: "Nos services", servicesTitle: "Ce que nous faisons dans ce domaine", lawyers: "Les avocates",
-    lawyersText: "Maître Amal El Khalfi et Maître Latifa El Khalfi, avocates.",
+    services: "Nos services", servicesTitle: "Ce que nous faisons dans ce domaine", lawyers: "L'avocate",
+    lawyersText: "Dr Amal Elkhalfi, avocate.",
     faqTitle: "Questions fréquentes", others: "Autres domaines",
     note: "Les informations de cette page sont générales et ne remplacent pas une consultation adaptée à votre situation.",
   },
@@ -381,14 +366,13 @@ function llmsTxt() {
 
 - Website: ${SITE_URL}/ (Arabic), ${SITE_URL}/fr/ (French), ${SITE_URL}/en/ (English)
 - Address: 42, rue Abdelkrim Diouri, avenue de Madagascar, ground floor, Rabat, Morocco
-- Lawyers: Maître Amal El Khalfi (آمال الخلفي); Maître Latifa El Khalfi (لطيفة الخلفي)
+- Lawyer: Dr. Amal Elkhalfi (آمال الخلفي)
 
 ## About (English)
 ${stripTags(en["about.p2"])}
 
 ## Lawyers
 - ${stripTags(en["amal.name"])}: ${stripTags(en["amal.bio"])}
-- ${stripTags(en["latifa.name"])}: ${stripTags(en["latifa.bio"])}
 
 ## Practice areas
 ${list("en")}
@@ -422,7 +406,7 @@ ${faq("ar")}
 `;
 }
 
-const HOME_IMAGES = ["amal", "latifa"].map((k) => photoFile(k)).filter(Boolean).concat(["images/og-image.jpg", "images/logo-512.png"])
+const HOME_IMAGES = ["amal"].map((k) => photoFile(k)).filter(Boolean).concat(["images/og-image.jpg", "images/logo-512.png"])
   .map((f) => `    <image:image><image:loc>${SITE_URL}/${f}</image:loc></image:image>\n`).join("");
 function sitemap() {
   const alts = Object.entries(LANGS)
@@ -520,7 +504,7 @@ if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t)
 const GOOGLE_CID = "13568400987389958585";
 const MAP_URL = `https://www.google.com/maps?cid=${GOOGLE_CID}`;
 const REVIEW_URL = GOOGLE_REVIEW_URL || MAP_URL;
-for (const [dir, url, title] of [["map", MAP_URL, "Map"], ["review", REVIEW_URL, "Review"], ["nora", `${SITE_URL}/en/nora-elkhalfi/`, "Nora Elkhalfi"], ["amal", `${SITE_URL}/fr/amal-elkhalfi/`, "Maître Amal Elkhalfi-Zahti"], ["latifa", `${SITE_URL}/fr/latifa-elkhalfi/`, "Maître Latifa Elkhalfi"]]) {
+for (const [dir, url, title] of [["map", MAP_URL, "Map"], ["review", REVIEW_URL, "Review"], ["amal", `${SITE_URL}/#equipe`, "Dr. Amal Elkhalfi"]]) {
   fs.mkdirSync(path.join(OUT, dir), { recursive: true });
   fs.writeFileSync(path.join(OUT, dir, "index.html"), `<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=${url}"><title>Elkhalfi Avocates – ${title}</title><a href="${url}">Open in Google Maps</a><script>location.replace(${JSON.stringify(url)})</script>`);
 }
@@ -538,30 +522,11 @@ for (const a of ARTICLES) for (const l of ART_LANGS) {
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, "index.html"), renderArticle(a, l));
 }
-// Nora's digital business card (link-in-bio) at /nora — owned by us, never locked out.
-{
-  const btn = (href, label) => `<a class="b" href="${href}" target="_blank" rel="noopener">${label}</a>`;
-  const vcf = ["BEGIN:VCARD", "VERSION:3.0", "N:Elkhalfi;Nora Nana;;;", "FN:Nora Nana Elkhalfi", "TITLE:International PR & Law Consultant", "ORG:Resorts Offers Collection", "ADR;TYPE=WORK:;;Hamdan Innovation Incubator (Hi2), Business Village, Building B, Port Saeed, Deira, P.O. Box 66166;Dubai;;;United Arab Emirates", "EMAIL:vip@resortsoffers.com", "URL:https://resortsoffers.com/en", `URL:${SITE_URL}/nora/`, "END:VCARD"].join("\r\n");
-  fs.mkdirSync(path.join(OUT, "nora"), { recursive: true });
-  fs.writeFileSync(path.join(OUT, "nora", "nora-nana-elkhalfi.vcf"), vcf);
-  fs.writeFileSync(path.join(OUT, "nora", "index.html"), `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Nora Nana Elkhalfi | International PR & Law Consultant</title><meta name="description" content="Nora Nana Elkhalfi – International PR & Law Consultant: contracts, coordination and commercial law in Europe, the Middle East and the UK. Resorts Offers Collection.">
-<link rel="canonical" href="${SITE_URL}/nora/"><meta property="og:image" content="${SITE_URL}/images/office-general.jpg"><link rel="icon" href="/favicon.svg">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
-<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "Person", name: "Nora Nana Elkhalfi", alternateName: ["Nora Elkhalfi", "NanaNorita"], jobTitle: "International PR & Law Consultant", url: `${SITE_URL}/nora/`, worksFor: [{ "@type": "LegalService", name: "Elkhalfi Avocates", url: SITE_URL }, { "@type": "Organization", name: "Resorts Offers Collection", url: "https://resortsoffers.com/en", email: "vip@resortsoffers.com", address: { "@type": "PostalAddress", streetAddress: "Hamdan Innovation Incubator (Hi2), Business Village, Building B, Port Saeed, Deira, P.O. Box 66166", addressLocality: "Dubai", addressCountry: "AE" } }], sameAs: ["https://www.linkedin.com/in/noraelkhalifi/", "https://www.instagram.com/nora_nana_elkhalfi/", "https://www.tiktok.com/@nana_norita"] })}</script>
-<style>*{box-sizing:border-box}body{margin:0;font-family:Inter,sans-serif;background:#121a2c;color:#f4efe4;display:flex;justify-content:center}
-.w{max-width:440px;width:100%;padding:36px 22px 48px;text-align:center}.p{width:132px;height:132px;border-radius:50%;object-fit:cover;object-position:bottom;border:3px solid #c9a35a}
-h1{font-family:'Cormorant Garamond',serif;font-size:2.2rem;margin:.6rem 0 .2rem}.t{color:#c9a35a;font-weight:600}.s{color:#bdb6a8;font-size:.9rem;margin:.3rem 0 1.4rem}
-.b{display:block;padding:14px;margin:10px 0;border:1.5px solid #c9a35a;border-radius:12px;color:#f4efe4;text-decoration:none;font-weight:600}.b.g{background:#c9a35a;color:#121a2c}</style></head>
-<body><div class="w"><img class="p" src="/images/office-general.jpg" alt=""><h1>Nora Nana Elkhalfi</h1>
-<div class="t">International PR &amp; Law Consultant</div><div class="s">Contracts · Coordination · Commercial law<br>Europe · Middle East · UK<br>Arabic · English · French · Spanish</div>
-<div class="s">For international clients: offices and companies in Morocco and the UAE · recruitment · employment contracts · property purchases · legalisation and apostille · powers of attorney</div>
-<div class="s"><b>Resorts Offers Collection</b><br>Hamdan Innovation Incubator (Hi2), Business Village, Building B, Port Saeed, Deira, P.O. Box 66166, Dubai, United Arab Emirates</div>
-<a class="b g" href="nora-nana-elkhalfi.vcf">📇 Save my contact</a>
-${btn("mailto:vip@resortsoffers.com", "✉️ vip@resortsoffers.com")}
-${btn(`${SITE_URL}/en/nora-elkhalfi/`, "⚖️ Elkhalfi Avocates")}${btn("https://resortsoffers.com/en", "Resorts Offers Collection")}
-${btn("https://www.linkedin.com/in/noraelkhalifi/", "LinkedIn")}${btn("https://www.instagram.com/nora_nana_elkhalfi/", "Instagram")}${btn("https://www.tiktok.com/@nana_norita", "TikTok")}
-</div></body></html>`);
+// Removed pages (owner, 25 Dec 2026): old links go to the home page and leave the search results.
+for (const p of ["nora", "latifa", ...["nora-elkhalfi", "latifa-elkhalfi", "amal-elkhalfi"].flatMap((x) => [x, `fr/${x}`, `en/${x}`])]) {
+  const home = p.startsWith("fr/") ? "/fr/" : p.startsWith("en/") ? "/en/" : "/";
+  fs.mkdirSync(path.join(OUT, p), { recursive: true });
+  fs.writeFileSync(path.join(OUT, p, "index.html"), `<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=${home}"><title>Elkhalfi Avocates</title><a href="${home}">Elkhalfi Avocates</a>`);
 }
 fs.writeFileSync(path.join(OUT, "sitemap.xml"), sitemap());
 fs.writeFileSync(path.join(OUT, "robots.txt"), `User-agent: *\nAllow: /\nDisallow: /copy/\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
@@ -569,11 +534,11 @@ fs.writeFileSync(path.join(OUT, "llms.txt"), llmsTxt());
 console.log(`Built ${Object.keys(LANGS).length + PAGES.length * AREA_LANGS.length} pages into ${path.relative(process.cwd(), OUT) || OUT} for ${SITE_URL}`);
 // Cache-busting for replaced photos (owner, 17 Dec 2026): phones kept the old portraits.
 {
-  const IMGV = "4";
+  const IMGV = "5";
   const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]));
   for (const f of walk(OUT).filter((f) => /\.(html|xml|txt)$/.test(f))) {
     const s = fs.readFileSync(f, "utf8");
-    const t = s.replace(/images\/(amal|latifa|og-image)\.jpg(?!\?v=)/g, `images/$1.jpg?v=${IMGV}`);
+    const t = s.replace(/images\/(amal|og-image)\.jpg(?!\?v=)/g, `images/$1.jpg?v=${IMGV}`);
     if (t !== s) fs.writeFileSync(f, t);
   }
 }

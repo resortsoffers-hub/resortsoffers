@@ -325,3 +325,4 @@ a.post { color: inherit; text-decoration: none; }
 .flyer img { width: 100%; height: auto; display: block; border-radius: var(--radius); border: 1px solid var(--line); }
 .flyer figcaption { font-size: .85rem; color: var(--muted); padding-top: .6rem; line-height: 1.6; }
 @media (max-width: 560px) { .flyers-wide { grid-template-columns: 1fr 1fr; gap: .9rem; } .flyers-wide figcaption { font-size: .78rem; } }
+.team-solo { grid-template-columns: minmax(0, 640px); justify-content: center; }

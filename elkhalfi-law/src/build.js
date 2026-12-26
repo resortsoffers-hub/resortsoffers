@@ -79,7 +79,7 @@ function jsonLd(lang) {
     "@type": "Person",
     "@id": SITE_URL + "/#amal",
     name: "Amal El Khalfi",
-    alternateName: ["آمال الخلفي", "Maître Amal El Khalfi", "Amal Elkhalfi", "Amal Zahti", "Amal El Khalfi épouse Zahti", "Amal Zahti née El Khalfi"],
+    alternateName: ["آمال الخلفي", "Maître Amal El Khalfi", "Amal Elkhalfi", "Dr. Amal Elkhalfi"],
     jobTitle: stripTags(t["amal.role"]),
     ...(photoFile("amal") ? { image: `${SITE_URL}/${photoFile("amal")}` } : {}),
     description: stripTags(t["amal.bio"]),
@@ -320,13 +320,13 @@ const areaPath = (lang, slug) => `${LANGS[lang].path}${slug}/`;
 const LABELS = {
   ar: {
     services: "خدماتنا", servicesTitle: "ما نقوم به في هذا المجال", lawyers: "المحامية",
-    lawyersText: "الأستاذة آمال الخلفي، محامية.",
+    lawyersText: "الدكتورة آمال الخلفي، محامية.",
     faqTitle: "أسئلة شائعة", others: "مجالات أخرى",
     note: "المعلومات الواردة في هذه الصفحة عامة ولا تغني عن استشارة قانونية تراعي وضعيتكم الخاصة.",
   },
   fr: {
     services: "Nos services", servicesTitle: "Ce que nous faisons dans ce domaine", lawyers: "L'avocate",
-    lawyersText: "Maître Amal Elkhalfi, avocate.",
+    lawyersText: "Dr Amal Elkhalfi, avocate.",
     faqTitle: "Questions fréquentes", others: "Autres domaines",
     note: "Les informations de cette page sont générales et ne remplacent pas une consultation adaptée à votre situation.",
   },
@@ -372,7 +372,7 @@ function llmsTxt() {
 
 - Website: ${SITE_URL}/ (Arabic), ${SITE_URL}/fr/ (French), ${SITE_URL}/en/ (English)
 - Address: 42, rue Abdelkrim Diouri, avenue de Madagascar, ground floor, Rabat, Morocco
-- Lawyer: Maître Amal Elkhalfi (آمال الخلفي)
+- Lawyer: Dr. Amal Elkhalfi (آمال الخلفي)
 
 ## About (English)
 ${stripTags(en["about.p2"])}
@@ -510,7 +510,7 @@ if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t)
 const GOOGLE_CID = "13568400987389958585";
 const MAP_URL = `https://www.google.com/maps?cid=${GOOGLE_CID}`;
 const REVIEW_URL = GOOGLE_REVIEW_URL || MAP_URL;
-for (const [dir, url, title] of [["map", MAP_URL, "Map"], ["review", REVIEW_URL, "Review"], ["amal", `${SITE_URL}/#equipe`, "Maître Amal Elkhalfi"]]) {
+for (const [dir, url, title] of [["map", MAP_URL, "Map"], ["review", REVIEW_URL, "Review"], ["amal", `${SITE_URL}/#equipe`, "Dr. Amal Elkhalfi"]]) {
   fs.mkdirSync(path.join(OUT, dir), { recursive: true });
   fs.writeFileSync(path.join(OUT, dir, "index.html"), `<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=${url}"><title>Elkhalfi Avocates – ${title}</title><a href="${url}">Open in Google Maps</a><script>location.replace(${JSON.stringify(url)})</script>`);
 }

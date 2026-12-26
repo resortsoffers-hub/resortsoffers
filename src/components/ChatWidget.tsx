@@ -187,7 +187,7 @@ const ChatWidget = () => {
         ...prev,
         {
           role: "assistant",
-          content: "Sorry, I'm having trouble connecting. Please try contacting us via WhatsApp at +971 567 622 484",
+          content: "Sorry, I'm having trouble connecting. Please try contacting us via WhatsApp at +971 56 762 2484",
         },
       ]);
     } finally {

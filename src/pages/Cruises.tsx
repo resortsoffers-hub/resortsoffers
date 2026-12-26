@@ -28,8 +28,6 @@ interface Cruise {
   durationLabel: string;
   ports: string[];
   description: string;
-  price: string;
-  priceNote: string;
   highlights: string[];
   isFamily?: boolean;
   isRomantic?: boolean;
@@ -50,8 +48,6 @@ const cruises: Cruise[] = [
     durationLabel: "7 Nights",
     ports: ["Port Canaveral", "Cozumel", "Grand Cayman", "Castaway Cay"],
     description: "Experience Disney magic at sea with character meet & greets, Broadway-style shows, and the exclusive Castaway Cay island.",
-    price: "$5,800",
-    priceNote: "for family of 4",
     highlights: ["Character Dining", "Kids Club", "Castaway Cay", "Fireworks at Sea"],
     isFamily: true,
     departurePort: "Port Canaveral, Florida"
@@ -67,8 +63,6 @@ const cruises: Cruise[] = [
     durationLabel: "4 Nights",
     ports: ["Port Canaveral", "Nassau", "Castaway Cay"],
     description: "Perfect short getaway with Disney entertainment, private island paradise, and world-class family amenities.",
-    price: "$3,200",
-    priceNote: "for family of 4",
     highlights: ["Private Island", "Character Meet & Greets", "AquaDuck Water Coaster", "Themed Dining"],
     isFamily: true,
     departurePort: "Port Canaveral, Florida"
@@ -84,8 +78,6 @@ const cruises: Cruise[] = [
     durationLabel: "10 Nights",
     ports: ["Barcelona", "Naples", "Civitavecchia (Rome)", "Livorno (Florence)", "Villefranche"],
     description: "Explore European wonders with Disney's signature service, from ancient ruins to Riviera glamour.",
-    price: "$9,500",
-    priceNote: "for family of 4",
     highlights: ["European Ports", "Adult-Only Areas", "Broadway Shows", "Animator's Palate"],
     isFamily: true,
     isLuxury: true,
@@ -102,8 +94,6 @@ const cruises: Cruise[] = [
     durationLabel: "7 Nights",
     ports: ["Vancouver", "Ketchikan", "Juneau", "Skagway", "Tracy Arm Fjord"],
     description: "Witness majestic glaciers and wildlife while enjoying Disney's legendary entertainment and hospitality.",
-    price: "$7,200",
-    priceNote: "for family of 4",
     highlights: ["Glacier Viewing", "Wildlife Tours", "Whale Watching", "Port Adventures"],
     isFamily: true,
     departurePort: "Vancouver, Canada"
@@ -120,8 +110,6 @@ const cruises: Cruise[] = [
     durationLabel: "7 Nights",
     ports: ["Miami", "Cozumel", "Roatan", "Costa Maya", "CocoCay"],
     description: "Sail on the world's largest cruise ship with groundbreaking attractions, dining, and entertainment.",
-    price: "$4,500",
-    priceNote: "per couple",
     highlights: ["Icon of the Seas", "Surfing Simulator", "CocoCay Private Island", "20+ Restaurants"],
     isFamily: true,
     isLuxury: true,
@@ -138,8 +126,6 @@ const cruises: Cruise[] = [
     durationLabel: "12 Nights",
     ports: ["Rome", "Naples", "Santorini", "Mykonos", "Dubrovnik", "Barcelona"],
     description: "Discover the Mediterranean's treasures aboard a revolutionary Quantum Ultra Class ship.",
-    price: "$6,800",
-    priceNote: "per couple",
     highlights: ["Greek Islands", "Croatia Coast", "SeaPlex Complex", "North Star Observation"],
     isRomantic: true,
     isLuxury: true,
@@ -156,8 +142,6 @@ const cruises: Cruise[] = [
     durationLabel: "3 Nights",
     ports: ["Port Canaveral", "Nassau", "CocoCay"],
     description: "Quick escape to paradise with Perfect Day at CocoCay and Nassau's vibrant culture.",
-    price: "$1,800",
-    priceNote: "per couple",
     highlights: ["CocoCay Thrills", "Central Park", "AquaTheater Shows", "Bionic Bar"],
     isFamily: true,
     departurePort: "Port Canaveral, Florida"
@@ -174,8 +158,6 @@ const cruises: Cruise[] = [
     durationLabel: "7 Nights",
     ports: ["Miami", "Ocean Cay", "Cozumel", "George Town", "Ocho Rios"],
     description: "European elegance meets Caribbean paradise with MSC's innovative World Europa ship.",
-    price: "$3,200",
-    priceNote: "per couple",
     highlights: ["Ocean Cay MSC Reserve", "Luna Park", "Luxury Yacht Club", "Le Cabaret Rouge"],
     isFamily: true,
     departurePort: "Miami, Florida"
@@ -191,8 +173,6 @@ const cruises: Cruise[] = [
     durationLabel: "10 Nights",
     ports: ["Genoa", "Marseille", "Barcelona", "Tunis", "Malta", "Messina"],
     description: "Experience Italian craftsmanship and Mediterranean charm on MSC's stunning Seascape.",
-    price: "$4,500",
-    priceNote: "per couple",
     highlights: ["Italian Design", "Aurea Spa", "MSC Yacht Club", "Specialty Dining"],
     isRomantic: true,
     departurePort: "Genoa, Italy"
@@ -209,8 +189,6 @@ const cruises: Cruise[] = [
     durationLabel: "8 Nights",
     ports: ["Fort Lauderdale", "San Juan", "St. Maarten", "St. Thomas", "Grand Cayman"],
     description: "Sophisticated luxury with Celebrity's innovative Edge-class ship and world-renowned service.",
-    price: "$5,200",
-    priceNote: "per couple",
     highlights: ["Magic Carpet", "The Retreat", "Rooftop Garden", "Michelin-Level Dining"],
     isRomantic: true,
     isLuxury: true,
@@ -227,8 +205,6 @@ const cruises: Cruise[] = [
     durationLabel: "14 Nights",
     ports: ["Southampton", "Amsterdam", "Copenhagen", "Stockholm", "Helsinki", "St. Petersburg", "Tallinn"],
     description: "Explore Scandinavia and the Baltic capitals with Celebrity's award-winning service.",
-    price: "$8,900",
-    priceNote: "per couple",
     highlights: ["Baltic Capitals", "White Nights", "Eden Restaurant", "Infinite Verandas"],
     isLuxury: true,
     isRomantic: true,
@@ -246,8 +222,6 @@ const cruises: Cruise[] = [
     durationLabel: "7 Nights",
     ports: ["Miami", "Great Stirrup Cay", "Puerto Plata", "St. Thomas", "Tortola"],
     description: "Freestyle cruising at its finest with NCL's newest Prima-class ship and flexible dining.",
-    price: "$3,800",
-    priceNote: "per couple",
     highlights: ["Prima Speedway", "Ocean Boulevard", "Indulge Food Hall", "The Drop Waterslide"],
     isFamily: true,
     departurePort: "Miami, Florida"
@@ -263,8 +237,6 @@ const cruises: Cruise[] = [
     durationLabel: "9 Nights",
     ports: ["Seattle", "Ketchikan", "Juneau", "Skagway", "Glacier Bay", "Victoria"],
     description: "Purpose-built for Alaska with panoramic observation lounges and glacier viewing.",
-    price: "$5,500",
-    priceNote: "per couple",
     highlights: ["Observation Lounge", "Glacier Bay", "Laser Tag", "Go-Kart Track"],
     isFamily: true,
     departurePort: "Seattle, Washington"
@@ -299,7 +271,7 @@ const durationOptions = [
 
 const CruiseCard = ({ cruise }: { cruise: Cruise }) => {
   const whatsappMessage = encodeURIComponent(
-    `Hi! I'm interested in the ${cruise.name} (${cruise.durationLabel}) on ${cruise.ship} at ${cruise.price} ${cruise.priceNote}. Please send me availability and booking details.`
+    `Hi! I'm interested in the ${cruise.name} (${cruise.durationLabel}) on ${cruise.ship}. Please send me the price, availability and booking details.`
   );
 
   return (
@@ -401,11 +373,10 @@ const CruiseCard = ({ cruise }: { cruise: Cruise }) => {
         {/* Price & CTA */}
         <div className="flex items-center justify-between pt-4 border-t border-gray-100">
           <div>
-            <p className="text-2xl font-bold text-[#003B95]">{cruise.price}</p>
-            <p className="text-xs text-gray-500">{cruise.priceNote}</p>
+            <p className="text-lg font-bold text-[#003B95]">Price on request</p>
           </div>
           <a
-            href={`https://wa.me/971547474404?text=${whatsappMessage}`}
+            href={`https://wa.me/971567622484?text=${whatsappMessage}`}
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -610,7 +581,7 @@ const Cruises = () => {
             Our cruise specialists can help you find the perfect voyage for your vacation style and budget.
           </p>
           <a
-            href="https://wa.me/971547474404?text=Hi!%20I%20need%20help%20choosing%20a%20cruise%20vacation.%20Please%20assist%20me."
+            href="https://wa.me/971567622484?text=Hi!%20I%20need%20help%20choosing%20a%20cruise%20vacation.%20Please%20assist%20me."
             target="_blank"
             rel="noopener noreferrer"
           >

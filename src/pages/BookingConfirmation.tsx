@@ -99,7 +99,7 @@ h1{font-size:22px;border-bottom:2px solid #C9A961;padding-bottom:12px}
 ${booking.destination ? `<div class="row"><span>Destination</span><strong>${booking.destination}</strong></div>` : ""}
 <div class="row"><span>Payment status</span><strong>${booking.payment_status.toUpperCase()}</strong></div>
 <div class="row total"><span>Amount</span><span>USD 200.00</span></div>
-<p class="muted">Resorts Offers Tourism Consultancy · resortsoffers.com · WhatsApp +971 54 747 4404<br/>
+<p class="muted">Resorts Offers Tourism Consultancy · resortsoffers.com · WhatsApp +971 56 762 2484<br/>
 Generated ${format(new Date(), "MMMM d, yyyy")}. For the official Stripe receipt, message us with your reference code.</p>
 <script>window.print()</script></body></html>`);
     win.document.close();
@@ -128,7 +128,7 @@ Generated ${format(new Date(), "MMMM d, yyyy")}. For the official Stripe receipt
                     <span className="font-mono">{code || "—"}</span>. Please check the code from your
                     confirmation email, or message us and we&apos;ll locate it.
                   </p>
-                  <a href="https://wa.me/971547474404" target="_blank" rel="noopener noreferrer">
+                  <a href="https://wa.me/971567622484" target="_blank" rel="noopener noreferrer">
                     <Button className="bg-[#25D366] hover:bg-[#1DA851] text-[#04291a]">
                       <MessageCircle className="mr-2 h-5 w-5" /> Chat with us on WhatsApp
                     </Button>
@@ -187,7 +187,7 @@ Generated ${format(new Date(), "MMMM d, yyyy")}. For the official Stripe receipt
 
                   <div className="space-y-3 pt-2">
                     <a
-                      href={`https://wa.me/971547474404?text=${encodeURIComponent(
+                      href={`https://wa.me/971567622484?text=${encodeURIComponent(
                         `Hello, this is ${booking.name}. My consultation reference is ${booking.reference_code}.`
                       )}`}
                       target="_blank"

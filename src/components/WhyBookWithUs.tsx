@@ -70,7 +70,7 @@ const WhyBookWithUs = () => {
             </div>
             <div className="flex items-center gap-2">
               <span className="text-accent-strong">📞</span>
-              <span>+971 567 622 484</span>
+              <span>+971 56 762 2484</span>
             </div>
             <div className="flex items-center gap-2">
               <span className="text-accent-strong">📍</span>

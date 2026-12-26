@@ -11,9 +11,9 @@ export const BRAND = {
   tagline: "",
   taglineAr: "",
   domain: "resortsoffers.com",
-  whatsapp: "971547474404",
+  whatsapp: "971567622484",
   email: "Vip@resortsoffers.com",
-  mobile: "+971547474404",
+  mobile: "+971567622484",
   // Office (owner, 14 Oct 2026): Hamdan Innovation Incubator (Hi2), Dubai SME.
   address: {
     en: "Hamdan Innovation Incubator (Hi2), Business Village, Building B, Port Saeed, Deira, P.O. Box 66166, Dubai, United Arab Emirates",

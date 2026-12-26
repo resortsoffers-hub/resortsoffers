@@ -327,7 +327,7 @@ const HotelDetail = () => {
                         <p className="text-sm text-muted-foreground mt-1">{r.description}</p>
                       )}
                     </div>
-                    {r.price && (
+                    {r.price ? (
                       <div className="text-start sm:text-end shrink-0">
                         <div className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground mb-1">
                           {ar ? `من · ${r.nights ?? 3} ليالٍ` : `From · ${r.nights ?? 3} nights`}
@@ -335,6 +335,10 @@ const HotelDetail = () => {
                         <div className="font-serif text-2xl text-accent-strong">
                           {r.currency || "USD"} {Number(r.price).toLocaleString()}
                         </div>
+                      </div>
+                    ) : (
+                      <div className="font-serif text-lg text-accent-strong shrink-0">
+                        {ar ? "السعر عند الطلب" : "Price on request"}
                       </div>
                     )}
                   </div>

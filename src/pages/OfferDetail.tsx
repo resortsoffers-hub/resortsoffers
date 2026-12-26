@@ -8,7 +8,7 @@ import { ArrowLeft, MapPin, BedDouble, Calendar, MessageCircle, FileText, Loader
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
-const WHATSAPP_NUMBER = "971547474404";
+const WHATSAPP_NUMBER = "971567622484";
 
 interface OfferRow {
   id: string;

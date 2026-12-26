@@ -1,5 +1,5 @@
 import { Link, useLocation } from "react-router-dom";
-import { Home, Mail, MessageCircle } from "lucide-react";
+import { Home, Mail, MessageCircle, Tag } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { useLocale, useLocalePath } from "@/hooks/useLocale";
@@ -21,6 +21,7 @@ const Sidebar = ({ isOpen, onClose }: SidebarProps) => {
   // navigation per brand direction (luxury magazine, not booking portal).
   const menuItems = [
     { name: t('nav.home'), path: "/", icon: Home },
+    { name: lang === "ar" ? "الباقات" : "Packages", path: "/packages", icon: Tag },
   ];
 
 

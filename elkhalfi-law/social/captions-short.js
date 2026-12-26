@@ -14,7 +14,10 @@ module.exports = [
   { id: "General · العربية", today: true, general: true, dir: "rtl", text: `⚖️ الأستاذة آمال الخلفي، محامية بالرباط.
 📩 الرابط في البايو
 #محامية #الرباط #المغرب #ElkhalfiAvocates` },
-  { id: "AR 11", date: "2026-12-25", today: true, img: "dark-polygamy-ar.png", dir: "rtl", text: `⚖️ تعدد الزوجات في المغرب بإذن المحكمة فقط، ويُمنع إذا خيف عدم العدل أو اشترطت الزوجة ذلك (مدونة الأسرة، المادتان ‎40‎ و‎41‎).
+  { id: "FR 12", date: "2026-12-26", today: true, img: "dark-chiqaq-fr.png", text: `⚖️ Divorce pour discorde (chiqaq) : ouvert aux deux époux, le tribunal tente d'abord la réconciliation et statue sous 6 mois (Code de la famille, art. 94 et 97).
+${BIO_FR}
+#CodeDeLaFamille #Divorce #Avocate #Rabat #ElkhalfiAvocates` },
+  { id: "AR 11", date: "2026-12-25", img: "dark-polygamy-ar.png", dir: "rtl", text: `⚖️ تعدد الزوجات في المغرب بإذن المحكمة فقط، ويُمنع إذا خيف عدم العدل أو اشترطت الزوجة ذلك (مدونة الأسرة، المادتان ‎40‎ و‎41‎).
 ${BIO_AR}
 #مدونة_الأسرة #تعدد_الزوجات #محامية #الرباط #ElkhalfiAvocates` },
   { id: "EN 5", date: "2026-11-24", img: "dark-custody-en.png", text: `👨‍👩‍👧 Child custody in Morocco: the mother first, and from age 15 the child chooses (Family Code, art. 166 and 171).

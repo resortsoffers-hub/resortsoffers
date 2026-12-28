@@ -14,7 +14,10 @@ module.exports = [
   { id: "General · العربية", today: true, general: true, dir: "rtl", text: `⚖️ الأستاذة آمال الخلفي، محامية بالرباط.
 📩 الرابط في البايو
 #محامية #الرباط #المغرب #ElkhalfiAvocates` },
-  { id: "FR 12", date: "2026-12-26", today: true, img: "dark-chiqaq-fr.png", text: `⚖️ Divorce pour discorde (chiqaq) : ouvert aux deux époux, le tribunal tente d'abord la réconciliation et statue sous 6 mois (Code de la famille, art. 94 et 97).
+  { id: "EN 7", date: "2026-12-28", today: true, img: "dark-assets-en.png", text: `⚖️ In a Moroccan marriage, each spouse keeps their own assets; a separate written agreement can share what is built together (Family Code, art. 49).
+${BIO_EN}
+#Morocco #FamilyCode #Marriage #Lawyer #ElkhalfiAvocates` },
+  { id: "FR 12", date: "2026-12-26", img: "dark-chiqaq-fr.png", text: `⚖️ Divorce pour discorde (chiqaq) : ouvert aux deux époux, le tribunal tente d'abord la réconciliation et statue sous 6 mois (Code de la famille, art. 94 et 97).
 ${BIO_FR}
 #CodeDeLaFamille #Divorce #Avocate #Rabat #ElkhalfiAvocates` },
   { id: "AR 11", date: "2026-12-25", img: "dark-polygamy-ar.png", dir: "rtl", text: `⚖️ تعدد الزوجات في المغرب بإذن المحكمة فقط، ويُمنع إذا خيف عدم العدل أو اشترطت الزوجة ذلك (مدونة الأسرة، المادتان ‎40‎ و‎41‎).

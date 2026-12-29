@@ -528,12 +528,6 @@ for (const a of ARTICLES) for (const l of ART_LANGS) {
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, "index.html"), renderArticle(a, l));
 }
-// Removed pages (owner, 25 Dec 2026): old links go to the home page and leave the search results.
-for (const p of ["nora", "latifa", ...["nora-elkhalfi", "latifa-elkhalfi", "amal-elkhalfi"].flatMap((x) => [x, `fr/${x}`, `en/${x}`])]) {
-  const home = p.startsWith("fr/") ? "/fr/" : p.startsWith("en/") ? "/en/" : "/";
-  fs.mkdirSync(path.join(OUT, p), { recursive: true });
-  fs.writeFileSync(path.join(OUT, p, "index.html"), `<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=${home}"><title>Elkhalfi Avocates</title><a href="${home}">Elkhalfi Avocates</a>`);
-}
 fs.writeFileSync(path.join(OUT, "sitemap.xml"), sitemap());
 fs.writeFileSync(path.join(OUT, "robots.txt"), `User-agent: *\nAllow: /\nDisallow: /copy/\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
 fs.writeFileSync(path.join(OUT, "llms.txt"), llmsTxt());

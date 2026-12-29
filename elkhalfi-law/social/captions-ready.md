@@ -1,6 +1,6 @@
 # Ready captions: Instagram and Facebook (one language per post)
 
-🔴 [For Nora: copy only the text inside each grey box. Each caption matches its image. Post on Amal's Instagram and Facebook Page. Ask Amal to read legal posts before posting.]
+🔴 [Copy only the text inside each grey box. Each caption matches its image. Post on Amal's Instagram and Facebook Page. Ask Amal to read legal posts before posting.]
 
 ---
 

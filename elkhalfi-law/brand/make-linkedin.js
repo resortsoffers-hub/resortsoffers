@@ -29,7 +29,6 @@ const banner = (fr, ar, sub) => `
 
 const AREAS = "Famille · Civil · Immobilier · Commercial · Pénal · Travail · Administratif";
 const items = [
-  ["linkedin-latifa", banner("Maître Latifa El Khalfi · Avocate au Barreau de Rabat", "الأستاذة لطيفة الخلفي · محامية", AREAS)],
   ["linkedin-amal", banner("Maître Amal El Khalfi · Avocate, Docteure en droit", "الأستاذة آمال الخلفي · محامية · دكتورة في القانون", AREAS)],
   ["linkedin-firm", banner("Elkhalfi – Avocates & Conseil juridique", "الخلفي للمحاماة والاستشارات القانونية", AREAS)],
 ];

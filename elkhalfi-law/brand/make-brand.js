@@ -113,12 +113,6 @@ const PEOPLE = {
     ar: "الأستاذة آمال الخلفي", arRole: "محامية · دكتورة في القانون",
     arUni: "دكتوراه في القانون – جامعة بربينيان (فرنسا)",
   },
-  latifa: {
-    fr: "Maître Latifa El Khalfi", frRole: "Avocate",
-    frUni: "Lauréate de l'Université Mohammed V – Rabat",
-    ar: "الأستاذة لطيفة الخلفي", arRole: "محامية",
-    arUni: "خريجة جامعة محمد الخامس – الرباط",
-  },
 };
 
 const doc = (body, extraCss = "") => `<!doctype html><html><head><meta charset="utf-8">${fonts}<style>${base}${extraCss}</style></head><body>${body}</body></html>`;

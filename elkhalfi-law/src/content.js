@@ -1,5 +1,5 @@
 // All website text, in Arabic, French and English.
-// todo(...) marks a detail still to be confirmed by Amal and Latifa: it shows highlighted
+// todo(...) marks a detail still to be confirmed by Amal: it shows highlighted
 // in yellow on the page. Replace todo("...") with plain "..." once the detail is known.
 const todo = (s) => `<mark class="todo">${s}</mark>`;
 

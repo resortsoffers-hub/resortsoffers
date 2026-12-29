@@ -1,22 +1,9 @@
 # Elkhalfi Advocates – 10 posts (AR / FR / EN)
 
 Post one per day. Add the hashtags at the end of each post.
-Legal posts: ask Amal or Latifa to check before publishing.
+Legal posts: ask Amal to check before publishing.
 
 Hashtags: #ElkhalfiAvocates #محامي_الرباط #avocatRabat #lawyerMorocco #Maroc #Morocco
-
----
-
-## 1. Welcome / Bienvenue / مرحباً
-
-**AR:** ⚖️ مرحباً بكم في مكتب الخلفي للمحاماة بالرباط. الدكتورة آمال الخلفي والأستاذة لطيفة الخلفي في خدمتكم: الأسرة، العقار، الأعمال والقضايا الجنائية.
-📍 الرباط · 🌐 elkhalfiavocates.com
-
-**FR :** ⚖️ Bienvenue chez Elkhalfi Avocates, à Rabat. Dr Amal Elkhalfi et Maître Latifa Elkhalfi vous accompagnent : famille, immobilier, affaires, pénal.
-📍 Rabat · 🌐 elkhalfiavocates.com
-
-**EN:** ⚖️ Welcome to Elkhalfi Advocates, Rabat. Dr. Amal Elkhalfi and Maître Latifa Elkhalfi: family, property, business and criminal law.
-📍 Rabat · 🌐 elkhalfiavocates.com
 
 ---
 
@@ -102,17 +89,3 @@ Hashtags: #ElkhalfiAvocates #محامي_الرباط #avocatRabat #lawyerMorocco
 
 ---
 
-## 10. Meet the lawyers / Les avocates / المحاميتان
-
-**AR:** 👩‍⚖️ تعرّفوا على المحاميتين: الدكتورة آمال الخلفي، دكتوراه في القانون من جامعة بربينيان (فرنسا)، والأستاذة لطيفة الخلفي، محامية بهيئة الرباط، خرّيجة جامعة محمد الخامس.
-
-**FR :** 👩‍⚖️ Rencontrez nos avocates : Dr Amal Elkhalfi, docteure en droit (Université de Perpignan), et Maître Latifa Elkhalfi, avocate au barreau de Rabat, diplômée de l'Université Mohammed V.
-
-**EN:** 👩‍⚖️ Meet our lawyers: Dr. Amal Elkhalfi, Doctor of Law (University of Perpignan, France), and Maître Latifa Elkhalfi, Rabat Bar, Mohammed V University graduate.
-
----
-
-Footer to add on every legal post:
-- AR: ℹ️ معلومة عامة لا تغني عن استشارة قانونية.
-- FR : ℹ️ Information générale, ne remplace pas une consultation.
-- EN: ℹ️ General information, not legal advice.

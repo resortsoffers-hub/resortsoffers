@@ -4,6 +4,7 @@
 const BIO_AR = "📩 لحجز استشارة: الرابط في البايو";
 const BIO_FR = "📩 Rendez-vous : lien dans la bio";
 const BIO_EN = "📩 Book a consultation: link in bio";
+const BIO_ES = "📩 Cita: enlace en la bio";
 module.exports = [
   { id: "General · English", today: true, general: true, text: `⚖️ Maître Amal El Khalfi, lawyer in Rabat.
 📩 Link in bio
@@ -14,7 +15,10 @@ module.exports = [
   { id: "General · العربية", today: true, general: true, dir: "rtl", text: `⚖️ الأستاذة آمال الخلفي، محامية بالرباط.
 📩 الرابط في البايو
 #محامية #الرباط #المغرب #ElkhalfiAvocates` },
-  { id: "EN 7", date: "2026-12-28", today: true, img: "dark-assets-en.png", text: `⚖️ In a Moroccan marriage, each spouse keeps their own assets; a separate written agreement can share what is built together (Family Code, art. 49).
+  { id: "ES 1", date: "2026-12-29", today: true, img: "dark-sadaq-es.png", text: `⚖️ En Marruecos, la dote (sadaq) es propiedad de la esposa, que dispone de ella libremente (Código de Familia, art. 29).
+${BIO_ES}
+#Marruecos #CódigoDeFamilia #Matrimonio #Abogada #ElkhalfiAvocates` },
+  { id: "EN 7", date: "2026-12-28", img: "dark-assets-en.png", text: `⚖️ In a Moroccan marriage, each spouse keeps their own assets; a separate written agreement can share what is built together (Family Code, art. 49).
 ${BIO_EN}
 #Morocco #FamilyCode #Marriage #Lawyer #ElkhalfiAvocates` },
   { id: "FR 12", date: "2026-12-26", img: "dark-chiqaq-fr.png", text: `⚖️ Divorce pour discorde (chiqaq) : ouvert aux deux époux, le tribunal tente d'abord la réconciliation et statue sous 6 mois (Code de la famille, art. 94 et 97).

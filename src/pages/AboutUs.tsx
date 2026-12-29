@@ -1,7 +1,7 @@
 import { Helmet } from "react-helmet-async";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { Shield, Users, Award, Handshake, Mail, ExternalLink, Building2, Megaphone, Palette, Globe, MapPin } from "lucide-react";
+import { Shield, Award, Handshake, ExternalLink, Building2, Megaphone, Palette, Globe, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { BRAND } from "@/lib/brand";
 
@@ -244,45 +244,6 @@ const AboutUs = () => {
           </div>
         </section>
 
-
-        <section className="py-16 bg-slate-50">
-          <div className="container-custom">
-            <div className="max-w-2xl mx-auto text-center">
-              <div className="flex justify-center mb-6">
-                <div className="w-16 h-16 rounded-full bg-accent/10 flex items-center justify-center">
-                  <Users className="w-8 h-8 text-accent-strong" />
-                </div>
-              </div>
-              <h2 className="text-2xl md:text-3xl font-bold text-primary mb-8">
-                Leadership
-              </h2>
-              
-              <div className="bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
-                <h3 className="text-xl font-bold text-primary mb-2">
-                  Nora Abdullah
-                </h3>
-                <p className="text-accent-strong font-semibold mb-6">
-                  CEO & Founder
-                </p>
-                
-                <div className="space-y-2 text-muted-foreground">
-                  <p className="font-medium text-gray-700">Resorts Offers Tourism LLC</p>
-                  <p>Noel Marketing and Design Management LLC</p>
-                </div>
-
-                <div className="mt-8 pt-6 border-t border-gray-100">
-                  <a 
-                    href="mailto:info@resortsoffers.com"
-                    className="inline-flex items-center gap-2 text-accent-strong hover:text-accent-strong/80 font-semibold transition-colors"
-                  >
-                    <Mail className="w-5 h-5" />
-                    info@resortsoffers.com
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
         {/* Office: Hamdan Innovation Incubator (owner, 14 Oct 2026) */}
         <section className="py-16 bg-white">
           <div className="container-custom">

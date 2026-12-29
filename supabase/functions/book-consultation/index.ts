@@ -100,7 +100,7 @@ serve(async (req) => {
       },
       attendees: [
         { email: booking.email },
-        { email: 'nora@resortsoffers.com' }, // CEO's email
+        { email: 'vip@resortsoffers.com' },
       ],
       reminders: {
         useDefault: false,
@@ -118,7 +118,7 @@ serve(async (req) => {
     // Send WhatsApp reminder
     const whatsappMessage = encodeURIComponent(
       `Hello ${booking.name}! 🌴\n\n` +
-      `Your free 15-minute consultation with Nora El Khalifi, CEO of Resorts Offers, is confirmed!\n\n` +
+      `Your free 15-minute consultation with Resorts Offers is confirmed!\n\n` +
       `📅 Date: ${new Date(booking.datetime).toLocaleDateString()}\n` +
       `⏰ Time: ${new Date(booking.datetime).toLocaleTimeString()}\n` +
       `📞 Type: ${booking.consultationType === 'video' ? 'Video Call' : 'Phone Call'}\n\n` +

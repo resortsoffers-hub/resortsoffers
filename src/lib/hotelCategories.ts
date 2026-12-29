@@ -20,7 +20,7 @@ export const HOTEL_CATEGORIES: HotelCategory[] = [
   { slug: "family",         label_en: "Family Friendly", label_ar: "مناسب للعائلات" },
   { slug: "honeymoon",      label_en: "Honeymoon",       label_ar: "شهر العسل" },
   { slug: "adults-only",    label_en: "Adults Only",     label_ar: "للبالغين فقط" },
-  { slug: "noras-picks",    label_en: "Nora's Picks",    label_ar: "اختيارات نورا" },
+  { slug: "noras-picks",    label_en: "Our Picks",    label_ar: "اختياراتنا" },
   { slug: "top-luxury",     label_en: "Top Luxury",      label_ar: "فخامة استثنائية" },
   { slug: "wellness",       label_en: "Wellness",        label_ar: "العافية والسبا" },
   { slug: "diving",         label_en: "Diving",          label_ar: "الغوص" },

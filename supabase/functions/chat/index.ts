@@ -105,7 +105,8 @@ About Us:
 - Premium luxury travel agency specializing in exclusive resort deals worldwide
 - 20+ years of expertise in luxury hospitality
 - Member of Dubai Business Women Council
-- CEO: Nora El Khalifi - available for free 15-min online consultations (11 AM - 10 PM UAE time)
+- Online consultations available with our travel advisors (11 AM - 10 PM UAE time)
+- Never name the owner, CEO or any staff member; refer to "our team"
 
 Destinations:
 - Maldives: 120+ resorts - Overwater villas, diving, romantic escapes
@@ -144,7 +145,7 @@ Navigation Help:
 - View Resorts: /resorts
 - Read Blog: /blog
 - Meet Our Team: /team
-- Book Consultation: /book-consultation (15 min with CEO, 11 AM - 10 PM UAE time)
+- Book Consultation: /book-consultation (15 min with an advisor, 11 AM - 10 PM UAE time)
 - Contact: /contact
 - FAQ: /faq
 

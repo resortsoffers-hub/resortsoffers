@@ -192,7 +192,7 @@ const BookConsultation = () => {
                 </div>
                 <h2 className="text-2xl font-bold text-[#1e3a5f]">Consultation Request Received!</h2>
                 <p className="text-gray-600">
-                  Thank you {bookingDetails.name} for booking your $200 consultation with Nora El Khalifi.
+                  Thank you {bookingDetails.name} for booking your $200 consultation with Resorts Offers.
                   You&apos;ll receive a confirmation email with a calendar invite shortly.
                 </p>
 
@@ -262,7 +262,7 @@ const BookConsultation = () => {
         <title>Book Paid Consultation | ResortsOffers.com</title>
         <meta
           name="description"
-          content="Book a $200 consultation with our travel expert Nora El Khalifi for personalized luxury resort recommendations."
+          content="Book a $200 consultation with our travel experts for personalized luxury resort recommendations."
         />
       </Helmet>
 

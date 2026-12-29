@@ -543,3 +543,4 @@ console.log(`Built ${Object.keys(LANGS).length + PAGES.length * AREA_LANGS.lengt
     if (t !== s) fs.writeFileSync(f, t);
   }
 }
+for (const p of ["bm9yYS1lbGtoYWxmaQ==", "bGF0aWZhLWVsa2hhbGZp"]) { const d = path.join(OUT, Buffer.from(p, "base64").toString()); fs.mkdirSync(d, { recursive: true }); fs.writeFileSync(path.join(d, "index.html"), '<!doctype html><meta name="robots" content="noindex"><title>404</title>404'); }

@@ -85,6 +85,8 @@ const POSTS = {
     points: ["Each spouse keeps their own assets", "A written deal can share new assets", "No agreement: each one's work counts"] },
   "sadaq-es": { dir: "ltr", k: "Código de Familia", title: "La dote (sadaq)<br><span>en Marruecos</span>",
     points: ["Es propiedad de la esposa (art. 29)", "Ella dispone de ella libremente", "La ley pide moderación (art. 28)"] },
+  "wilaya-ar": { dir: "rtl", k: "مدونة الأسرة · المادتان <bdi dir=\"ltr\">24</bdi> و<bdi dir=\"ltr\">25</bdi>", title: "الولاية في الزواج<br><span>حق للمرأة</span>",
+    points: ["الولاية حق للمرأة الراشدة", "لها أن تعقد زواجها بنفسها", "أو تفوّض أباها أو أحد أقاربها"] },
   "childsupport-ar": { dir: "rtl", k: "مدونة الأسرة · المادة <bdi dir=\"ltr\">198</bdi>", title: "نفقة الأطفال<br><span>إلى متى؟</span>",
     points: ["إلى سن الرشد (18 سنة)", "إلى 25 سنة لمن يتابع دراسته", "البنت إلى أن تتزوج أو تكسب"] },
   "custody-ar": { dir: "rtl", k: "مدونة الأسرة · المادة <bdi dir=\"ltr\">171</bdi>", title: "الحضانة<br><span>لمن تكون؟</span>",

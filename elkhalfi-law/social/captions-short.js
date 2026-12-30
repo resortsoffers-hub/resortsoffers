@@ -15,7 +15,10 @@ module.exports = [
   { id: "General · العربية", today: true, general: true, dir: "rtl", text: `⚖️ الأستاذة آمال الخلفي، محامية بالرباط.
 📩 الرابط في البايو
 #محامية #الرباط #المغرب #ElkhalfiAvocates` },
-  { id: "ES 1", date: "2026-12-29", today: true, img: "dark-sadaq-es.png", text: `⚖️ En Marruecos, la dote (sadaq) es propiedad de la esposa, que dispone de ella libremente (Código de Familia, art. 29).
+  { id: "AR 12", date: "2026-12-30", today: true, img: "dark-wilaya-ar.png", dir: "rtl", text: `⚖️ في المغرب، للمرأة الراشدة أن تعقد زواجها بنفسها، أو تفوّض ذلك لأبيها أو لأحد أقاربها (مدونة الأسرة، المادتان ‎24‎ و‎25‎).
+${BIO_AR}
+#مدونة_الأسرة #الزواج #محامية #الرباط #ElkhalfiAvocates` },
+  { id: "ES 1", date: "2026-12-29", img: "dark-sadaq-es.png", text: `⚖️ En Marruecos, la dote (sadaq) es propiedad de la esposa, que dispone de ella libremente (Código de Familia, art. 29).
 ${BIO_ES}
 #Marruecos #CódigoDeFamilia #Matrimonio #Abogada #ElkhalfiAvocates` },
   { id: "EN 7", date: "2026-12-28", img: "dark-assets-en.png", text: `⚖️ In a Moroccan marriage, each spouse keeps their own assets; a separate written agreement can share what is built together (Family Code, art. 49).

@@ -95,6 +95,8 @@ const POSTS = {
     points: ["Both spouses agree", "Terms set in a written agreement", "Approved by the family court"] },
   "apostille-fr": { dir: "ltr", k: "Clients internationaux", title: "Mariage à l'étranger<br><span>valable au Maroc</span>",
     points: ["Apostille ou légalisation", "Traduction en arabe assermentée", "Marocains : consulat sous 3 mois"] },
+  "contrat-fr": { dir: "ltr", k: "DOC · art. 2", title: "Un contrat valable<br><span>au Maroc</span>",
+    points: ["Capacité et consentement valable", "Un objet certain", "Une cause licite"] },
   "copro-fr": { dir: "ltr", k: "Loi 18-00 · copropriété", title: "Charges<br><span>d'immeuble</span>",
     points: ["Chaque copropriétaire doit payer", "Le syndic peut agir en justice", "Gardez vos reçus"] },
   "rehab-ar": { dir: "rtl", k: "المسطرة الجنائية · المادة <bdi dir=\"ltr\">688</bdi>", title: "رد الاعتبار<br><span>بعد العقوبة</span>",

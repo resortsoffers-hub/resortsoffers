@@ -15,7 +15,10 @@ module.exports = [
   { id: "General · العربية", today: true, general: true, dir: "rtl", text: `⚖️ الأستاذة آمال الخلفي، محامية بالرباط.
 📩 الرابط في البايو
 #محامية #الرباط #المغرب #ElkhalfiAvocates` },
-  { id: "AR 12", date: "2026-12-30", today: true, img: "dark-wilaya-ar.png", dir: "rtl", text: `⚖️ في المغرب، للمرأة الراشدة أن تعقد زواجها بنفسها، أو تفوّض ذلك لأبيها أو لأحد أقاربها (مدونة الأسرة، المادتان ‎24‎ و‎25‎).
+  { id: "FR 13", date: "2026-12-31", today: true, img: "dark-contrat-fr.png", text: `⚖️ Au Maroc, un contrat est valable avec la capacité, un consentement valable, un objet certain et une cause licite (DOC, art. 2).
+${BIO_FR}
+#Maroc #Contrat #DroitDesAffaires #Avocate #ElkhalfiAvocates` },
+  { id: "AR 12", date: "2026-12-30", img: "dark-wilaya-ar.png", dir: "rtl", text: `⚖️ في المغرب، للمرأة الراشدة أن تعقد زواجها بنفسها، أو تفوّض ذلك لأبيها أو لأحد أقاربها (مدونة الأسرة، المادتان ‎24‎ و‎25‎).
 ${BIO_AR}
 #مدونة_الأسرة #الزواج #محامية #الرباط #ElkhalfiAvocates` },
   { id: "ES 1", date: "2026-12-29", img: "dark-sadaq-es.png", text: `⚖️ En Marruecos, la dote (sadaq) es propiedad de la esposa, que dispone de ella libremente (Código de Familia, art. 29).

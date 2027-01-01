@@ -15,7 +15,10 @@ module.exports = [
   { id: "General · العربية", today: true, general: true, dir: "rtl", text: `⚖️ الأستاذة آمال الخلفي، محامية بالرباط.
 📩 الرابط في البايو
 #محامية #الرباط #المغرب #ElkhalfiAvocates` },
-  { id: "FR 13", date: "2026-12-31", today: true, img: "dark-contrat-fr.png", text: `⚖️ Au Maroc, un contrat est valable avec la capacité, un consentement valable, un objet certain et une cause licite (DOC, art. 2).
+  { id: "EN 8", date: "2027-01-01", today: true, img: "dark-hours-en.png", text: `⚖️ In Morocco, normal working time in non-agricultural jobs is 44 hours a week or 2,288 hours a year (Labour Code, art. 184).
+${BIO_EN}
+#Morocco #LabourLaw #Employment #Lawyer #ElkhalfiAvocates` },
+  { id: "FR 13", date: "2026-12-31", img: "dark-contrat-fr.png", text: `⚖️ Au Maroc, un contrat est valable avec la capacité, un consentement valable, un objet certain et une cause licite (DOC, art. 2).
 ${BIO_FR}
 #Maroc #Contrat #DroitDesAffaires #Avocate #ElkhalfiAvocates` },
   { id: "AR 12", date: "2026-12-30", img: "dark-wilaya-ar.png", dir: "rtl", text: `⚖️ في المغرب، للمرأة الراشدة أن تعقد زواجها بنفسها، أو تفوّض ذلك لأبيها أو لأحد أقاربها (مدونة الأسرة، المادتان ‎24‎ و‎25‎).

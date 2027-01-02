@@ -99,6 +99,8 @@ const POSTS = {
     points: ["Capacité et consentement valable", "Un objet certain", "Une cause licite"] },
   "hours-en": { dir: "ltr", k: "Labour Code · art. 184", title: "Working hours<br><span>in Morocco</span>",
     points: ["44 hours a week, or 2,288 a year", "For non-agricultural jobs", "Overtime is paid extra (art. 201)"] },
+  "leave-es": { dir: "ltr", k: "Código del Trabajo · art. 231", title: "Vacaciones pagadas<br><span>en Marruecos</span>",
+    points: ["1,5 días por mes trabajado", "Tras 6 meses de servicio continuo", "Menores de 18 años: 2 días por mes"] },
   "copro-fr": { dir: "ltr", k: "Loi 18-00 · copropriété", title: "Charges<br><span>d'immeuble</span>",
     points: ["Chaque copropriétaire doit payer", "Le syndic peut agir en justice", "Gardez vos reçus"] },
   "rehab-ar": { dir: "rtl", k: "المسطرة الجنائية · المادة <bdi dir=\"ltr\">688</bdi>", title: "رد الاعتبار<br><span>بعد العقوبة</span>",

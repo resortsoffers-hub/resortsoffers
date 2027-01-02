@@ -15,7 +15,10 @@ module.exports = [
   { id: "General · العربية", today: true, general: true, dir: "rtl", text: `⚖️ الأستاذة آمال الخلفي، محامية بالرباط.
 📩 الرابط في البايو
 #محامية #الرباط #المغرب #ElkhalfiAvocates` },
-  { id: "EN 8", date: "2027-01-01", today: true, img: "dark-hours-en.png", text: `⚖️ In Morocco, normal working time in non-agricultural jobs is 44 hours a week or 2,288 hours a year (Labour Code, art. 184).
+  { id: "ES 2", date: "2027-01-02", today: true, img: "dark-leave-es.png", text: `⚖️ En Marruecos, tras 6 meses de servicio continuo, el trabajador tiene 1,5 días de vacaciones pagadas por mes trabajado (Código del Trabajo, art. 231).
+${BIO_ES}
+#Marruecos #DerechoLaboral #Trabajo #Abogada #ElkhalfiAvocates` },
+  { id: "EN 8", date: "2027-01-01", img: "dark-hours-en.png", text: `⚖️ In Morocco, normal working time in non-agricultural jobs is 44 hours a week or 2,288 hours a year (Labour Code, art. 184).
 ${BIO_EN}
 #Morocco #LabourLaw #Employment #Lawyer #ElkhalfiAvocates` },
   { id: "FR 13", date: "2026-12-31", img: "dark-contrat-fr.png", text: `⚖️ Au Maroc, un contrat est valable avec la capacité, un consentement valable, un objet certain et une cause licite (DOC, art. 2).
